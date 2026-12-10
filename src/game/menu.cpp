@@ -2,13 +2,17 @@
 #include "audio/audio.h"
 #include "core/input.h"
 #include "core/platform.h"
+#include "gfx/gl.h"
 #include "ui/imgui_layer.h"
+
+#include <stb_image.h>
 
 #include <imgui.h>
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
 #include <cstdio>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -231,7 +235,100 @@ void drawRouteOverview(Context& c, ImDrawList* dl, ImVec2 o, ImVec2 sz) {
 }
 
 // ---------------------------------------------------------------------------
-// Ekran "Nowa jazda": lista wyborow po lewej, podglad 3D skladu na reszcie ekranu.
+// Miniatury (assets/ui/miniatury/*.jpg, renderowane przez gre: tools/miniatury.sh) jako tekstury ImGui.
+ImTextureID thumb(const char* name) {
+    static std::map<std::string, unsigned> cache;
+    auto it = cache.find(name);
+    if (it != cache.end()) return ImTextureID(it->second);
+    unsigned tex = 0;
+    int w = 0, h = 0, n = 0;
+    const std::string path = std::string("assets/ui/miniatury/") + name + ".jpg";
+    if (unsigned char* d = stbi_load(path.c_str(), &w, &h, &n, 4)) {
+        glGenTextures(1, &tex);
+        glBindTexture(GL_TEXTURE_2D, tex);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glBindTexture(GL_TEXTURE_2D, 0);
+        stbi_image_free(d);
+    }
+    cache[name] = tex;
+    return ImTextureID(tex);
+}
+
+// Kafelek z miniatura. Najechanie: lekkie uniesienie i jasna ramka; wybrany: zielona ramka i znaczek.
+bool tile(ImDrawList* dl, ImVec2 p, ImVec2 sz, const char* img, const char* label, const char* sub, bool selected, bool focus,
+          bool enabled, int id, float dt, float labelSize = 16.f) {
+    ImGui::SetCursorScreenPos(p);
+    ImGui::PushID(id);
+    const bool clicked = ImGui::InvisibleButton("##t", sz);
+    const bool hov = ImGui::IsItemHovered() && enabled;
+    ImGui::PopID();
+    const float a = anim(id, hov || (focus && enabled), dt);
+    const float lift = 3.f * a, r = 8.f;
+    const ImVec2 q0(p.x, p.y - lift), q1(p.x + sz.x, p.y + sz.y - lift);
+    dl->AddRectFilled(ImVec2(q0.x + 2.f, q0.y + 6.f), ImVec2(q1.x + 2.f, q1.y + 8.f), IM_COL32(0, 0, 0, int(70.f + 50.f * a)), r);
+    const ImTextureID t = thumb(img);
+    const ImU32 tint = enabled ? IM_COL32(255, 255, 255, 255) : IM_COL32(150, 150, 150, 140);
+    if (t) dl->AddImageRounded(t, q0, q1, ImVec2(0, 0), ImVec2(1, 1), tint, r);
+    else dl->AddRectFilled(q0, q1, IM_COL32(30, 36, 42, 255), r);
+    // przyciemnienie dolu pod podpis
+    const float sh = std::min(sz.y * 0.62f, sub ? 60.f : 42.f);
+    dl->AddRectFilledMultiColor(ImVec2(q0.x + 1.f, q1.y - sh), ImVec2(q1.x - 1.f, q1.y - r), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0),
+                                IM_COL32(0, 0, 0, 190), IM_COL32(0, 0, 0, 190));
+    dl->AddRectFilled(ImVec2(q0.x + 1.f, q1.y - r), ImVec2(q1.x - 1.f, q1.y), IM_COL32(0, 0, 0, 190), r, ImDrawFlags_RoundCornersBottom);
+    const float ly = q1.y - (sub ? 44.f : 26.f) * labelSize / 16.f;
+    textS(dl, 1, labelSize, ImVec2(q0.x + 12.f, ly), enabled ? kWhite : kFaint, label);
+    if (sub) textS(dl, 0, 12.5f * labelSize / 16.f, ImVec2(q0.x + 12.f, ly + labelSize + 3.f), enabled ? kSoft : kFaint, sub);
+    if (selected) {
+        dl->AddRect(q0, q1, kAccent, r, 0, 3.f);
+        const ImVec2 cc(q1.x - 15.f, q0.y + 15.f);
+        dl->AddCircleFilled(cc, 10.f, kAccent);
+        dl->AddLine(ImVec2(cc.x - 4.5f, cc.y + 0.5f), ImVec2(cc.x - 1.f, cc.y + 4.f), kWhite, 2.2f);
+        dl->AddLine(ImVec2(cc.x - 1.f, cc.y + 4.f), ImVec2(cc.x + 5.f, cc.y - 3.5f), kWhite, 2.2f);
+    } else {
+        dl->AddRect(q0, q1, IM_COL32(255, 255, 255, int(35.f + 150.f * a)), r, 0, 1.5f);
+    }
+    return clicked && enabled;
+}
+
+// Krokowy wybor wartosci "<  wartosc  >" z etykieta nad nim. Zwraca -1/0/+1.
+int stepper(ImDrawList* dl, ImVec2 p, float w, const char* label, const char* value, bool enabled, bool focus, int id, float dt) {
+    textS(dl, 1, 12.5f, p, focus ? kAccentHi : alpha(kSoft, enabled ? 1.f : 0.5f), label);
+    const float h = 44.f, y = p.y + 22.f;
+    int d = 0;
+    ImGui::PushID(id);
+    ImGui::SetCursorScreenPos(ImVec2(p.x, y));
+    if (ImGui::InvisibleButton("##l", ImVec2(44.f, h))) d = -1;
+    const bool hl = ImGui::IsItemHovered();
+    ImGui::SetCursorScreenPos(ImVec2(p.x + 44.f, y));
+    if (ImGui::InvisibleButton("##m", ImVec2(w - 88.f, h))) d = 1;
+    ImGui::SetCursorScreenPos(ImVec2(p.x + w - 44.f, y));
+    if (ImGui::InvisibleButton("##r", ImVec2(44.f, h))) d = 1;
+    const bool hr = ImGui::IsItemHovered();
+    ImGui::PopID();
+    if (!enabled) d = 0;
+    const float a = anim(id, focus && enabled, dt);
+    dl->AddRectFilled(ImVec2(p.x, y), ImVec2(p.x + w, y + h), IM_COL32(8, 12, 16, int(150.f + 40.f * a)), 8.f);
+    dl->AddRect(ImVec2(p.x, y), ImVec2(p.x + w, y + h), a > 0.05f ? alpha(kAccent, a) : IM_COL32(255, 255, 255, 40), 8.f, 0, 1.5f);
+    const ImU32 cc = enabled ? kSoft : alpha(kFaint, 0.5f);
+    chevron(dl, ImVec2(p.x + 22.f, y + h * 0.5f), 5.f, -1, enabled && hl ? kWhite : cc);
+    chevron(dl, ImVec2(p.x + w - 22.f, y + h * 0.5f), 5.f, 1, enabled && hr ? kWhite : cc);
+    const ImVec2 vs = tsize(1, 16.f, value);
+    textS(dl, 1, 16.f, ImVec2(p.x + (w - vs.x) * 0.5f, y + (h - vs.y) * 0.5f), enabled ? kWhite : kFaint, value);
+    return d;
+}
+
+// Naglowek sekcji kafelkow (zielony, gdy sekcja ma fokus klawiatury).
+void section(ImDrawList* dl, ImVec2 p, const char* t, bool focus) {
+    if (focus) dl->AddRectFilled(ImVec2(p.x, p.y + 2.f), ImVec2(p.x + 3.f, p.y + 14.f), kAccent);
+    textS(dl, 1, 13.f, ImVec2(p.x + (focus ? 10.f : 0.f), p.y), focus ? kAccentHi : kSoft, t);
+}
+
+// ---------------------------------------------------------------------------
+// Ekran "Nowa jazda": kafelki z miniaturami (pojazd, start, pora dnia, pogoda, stan), scena 3D w tle.
 struct Preset {
     const char* name;
     float v;
@@ -248,106 +345,164 @@ int nearest(const Preset (&p)[N], float v) {
 }
 template <size_t N>
 int step(const Preset (&)[N], int i, int d) {
-    return (i + d + int(N)) % int(N);
+    return std::clamp(i + d, 0, int(N) - 1);
 }
+
+int g_lastCoaches = 5;  // liczba wagonow przy powrocie do kafelka "Vectron + IC"
 
 MenuResult drawConfig(Context& c) {
     ImGuiIO& io = ImGui::GetIO();
     const float W = io.DisplaySize.x, H = io.DisplaySize.y, dt = io.DeltaTime;
     ImDrawList* dl = ImGui::GetBackgroundDrawList();
-    const float x = std::max(48.f, W * 0.045f);
-    const float listW = std::min(600.f, W - 2.f * x);
-    leftShade(dl, std::max(listW + x + 260.f, W * 0.5f), H, 0.86f);
-    vShade(dl, H - 150.f, H, W, 0.f, 0.6f);
+    const float x = std::max(40.f, W * 0.045f), avail = W - 2.f * x;
+    // scena 3D jako tlo: przyciemnienie pod kafelki
+    vShade(dl, 0.f, H * 0.45f, W, 0.72f, 0.55f);
+    vShade(dl, H * 0.45f, H, W, 0.55f, 0.82f);
 
     const ImGuiWindowFlags wf = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoSavedSettings |
-                                ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollWithMouse;
+                                ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollWithMouse |
+                                ImGuiWindowFlags_NoBringToFrontOnFocus;
     ImGui::SetNextWindowPos(ImVec2(0, 0));
-    ImGui::SetNextWindowSize(ImVec2(x + listW + 20.f, H));
-    ImGui::Begin("##cfgL", nullptr, wf);
-    bool back = backTitle(dl, x, 52.f, g_cfgTut ? "PORADNIK" : "NOWA JAZDA");
-
-    const auto& st = c.world.track().stations();
-    const int nPts = int(st.size()) + 1;
-    const char* startName = c.start.point == 0 || c.start.point >= nPts ? "Zajezdnia" : st[size_t(c.start.point - 1)].name.c_str();
-    int ti = nearest(kTimes, c.settings.timeOfDay);
-    int wi = c.settings.clouds < 0.f ? 1 : nearest(kWeather, c.settings.clouds);
-    int li = nearest(kLoad, c.settings.load);
-    const bool lock = g_cfgTut;
-    struct Row {
-        const char* label;
-        const char* value;
-        int state;
-    };
-    const bool loco = sim::vehicleSpec(c.start.vehicle).loco;
-    static char wagBuf[40];
-    {
-        const int n = c.start.coaches;
-        if (!loco) std::snprintf(wagBuf, sizeof(wagBuf), "—");
-        else if (n == 0) std::snprintf(wagBuf, sizeof(wagBuf), "Brak (luzem)");
-        else std::snprintf(wagBuf, sizeof(wagBuf), "%d %s PKP IC", n, n == 1 ? "wagon" : n < 5 ? "wagony" : "wagonów");
-    }
-    const Row rows[] = {
-        {"SCENERIA", "Tor próbny Siedlce", 1},
-        {"POJAZD", sim::vehicleSpec(c.start.vehicle).name, lock ? 0 : 2},
-        {"WAGONY", wagBuf, (lock || !loco) ? 0 : 2},
-        {"START", startName, lock ? 0 : 2},
-        {"STAN", c.start.ready ? "Gotowy do jazdy" : "Zimny", lock ? 0 : 2},
-        {"PORA DNIA", kTimes[ti].name, 2},
-        {"POGODA", kWeather[wi].name, 2},
-        {"PASAŻEROWIE", (loco && c.start.coaches == 0) ? "—" : kLoad[li].name, (loco && c.start.coaches == 0) ? 0 : 2},
-    };
-    const int nRows = int(sizeof(rows) / sizeof(rows[0]));
+    ImGui::SetNextWindowSize(io.DisplaySize);
+    ImGui::Begin("##cfg", nullptr, wf);
+    const bool back = backTitle(dl, x, 40.f, g_cfgTut ? "PORADNIK" : "NOWA JAZDA");
+    const bool lock = g_cfgTut;  // poradnik: ER75, zajezdnia, stan zimny
     const bool keys = !c.showHelp;
-    if (keys && core::keyPressed(core::Key::Down)) g_row = (g_row + 1) % nRows;
-    if (keys && core::keyPressed(core::Key::Up)) g_row = (g_row + nRows - 1) % nRows;
-    g_row = std::clamp(g_row, 0, nRows - 1);
-    int kd = 0;
-    if (keys && core::keyPressed(core::Key::Left)) kd = -1;
-    if (keys && core::keyPressed(core::Key::Right)) kd = 1;
 
-    float y = std::max(150.f, H * 0.5f - float(nRows) * 54.f * 0.5f);
-    for (int i = 0; i < nRows; ++i) {
-        bool hov = false;
-        int d = selector(dl, ImVec2(x - 20.f, y), listW, rows[i].label, rows[i].value, g_row == i, rows[i].state, 8 + i, dt, hov);
-        if (hov) g_row = i;
-        if (g_row == i && kd != 0 && rows[i].state == 2) d = kd;
-        if (d != 0) {
-            switch (i) {
-                case 1: c.start.vehicle = (c.start.vehicle + d + sim::kVehicleCount) % sim::kVehicleCount; break;
-                case 2: c.start.coaches = (c.start.coaches + d + sim::kMaxCoaches + 1) % (sim::kMaxCoaches + 1); break;
-                case 3: c.start.point = (c.start.point + d + nPts) % nPts; break;
-                case 4: c.start.ready = !c.start.ready; break;
-                case 5:
-                    c.settings.timeOfDay = kTimes[step(kTimes, ti, d)].v;
-                    c.world.setTimeOfDay(c.settings.timeOfDay);
-                    break;
-                case 6: c.settings.clouds = kWeather[step(kWeather, wi, d)].v; break;
-                case 7:
-                    c.settings.load = kLoad[step(kLoad, li, d)].v;
-                    c.dyn.loadFrac = c.settings.load;
-                    break;
-                default: break;
-            }
-        }
-        y += 54.f;
-    }
-    ImGui::End();
+    // fokus klawiatury: wiersze kafelkow
+    enum { R_VEH, R_START, R_TIME, R_WEATHER, R_STATE, R_N };
+    if (keys && core::keyPressed(core::Key::Down)) g_row = std::min(g_row + 1, int(R_N) - 1);
+    if (keys && core::keyPressed(core::Key::Up)) g_row = std::max(g_row - 1, 0);
+    g_row = std::clamp(g_row, 0, int(R_N) - 1);
+    const int kd = keys ? (core::keyPressed(core::Key::Right) ? 1 : core::keyPressed(core::Key::Left) ? -1 : 0) : 0;
 
-    // schemat trasy (prawy gorny rog)
+    // uklad (skaluje sie z oknem)
+    const float gap = 14.f, side = std::min(280.f, avail * 0.2f);
+    const float tw = std::min(330.f, (avail - side - 3.f * gap) / 3.f), th = tw * 9.f / 16.f;
+    const float sw = std::min(270.f, (avail - 3.f * gap) / 4.f), sth = sw * 9.f / 16.f;
+    const float mw = std::min(150.f, (avail - 8.f * 10.f - 2.f * 36.f) / 11.f), mh = mw * 9.f / 16.f;
+    const float total = 24.f + th + 30.f + 24.f + sth + 30.f + 24.f + mh;
+    float y = std::max(96.f, (H - total - 110.f) * 0.5f + 40.f);
+
+    // --- POJAZD ---
+    const bool loco = sim::vehicleSpec(c.start.vehicle).loco;
+    const int veh = !loco ? 0 : (c.start.coaches == 0 ? 1 : 2);
+    if (c.start.coaches > 0) g_lastCoaches = c.start.coaches;
+    section(dl, ImVec2(x, y), "POJAZD", g_row == R_VEH);
+    y += 24.f;
     {
-        const ImVec2 ms(220.f, 150.f), mp(W - x - ms.x, 44.f);
-        dl->AddRectFilled(mp, ImVec2(mp.x + ms.x, mp.y + ms.y), IM_COL32(6, 9, 12, 150), 8.f);
-        drawRouteOverview(c, dl, ImVec2(mp.x + 18.f, mp.y + 18.f), ImVec2(ms.x - 36.f, ms.y - 36.f));
+        static char icSub[48];
+        std::snprintf(icSub, sizeof(icSub), "%d %s PKP Intercity", g_lastCoaches, g_lastCoaches == 1 ? "wagon" : g_lastCoaches < 5 ? "wagony" : "wagonów");
+        struct V {
+            const char *img, *name, *sub;
+        } vs[3] = {{"poj_er75", "ER75 FLIRT", "EZT Kolei Mazowieckich"},
+                   {"poj_vectron", "Vectron X4E", "lokomotywa luzem"},
+                   {"poj_vectron_ic", "Vectron X4E + IC", icSub}};
+        int pick = -1;
+        for (int i = 0; i < 3; ++i) {
+            const bool en = !lock || i == 0;
+            if (tile(dl, ImVec2(x + float(i) * (tw + gap), y), ImVec2(tw, th), vs[i].img, vs[i].name, vs[i].sub, veh == i,
+                     g_row == R_VEH && veh == i, en, 40 + i, dt))
+                pick = i;
+        }
+        if (g_row == R_VEH && kd != 0 && !lock) pick = std::clamp(veh + kd, 0, 2);
+        if (pick >= 0 && pick != veh) {
+            c.start.vehicle = pick == 0 ? 0 : 1;
+            c.start.coaches = pick == 2 ? g_lastCoaches : 0;
+        }
+        // panel boczny: liczba wagonow, pasazerowie
+        const float px = x + 3.f * (tw + gap) + 6.f, pw = avail - 3.f * (tw + gap) - 6.f;
+        static char wag[16];
+        std::snprintf(wag, sizeof(wag), "%d", veh == 2 ? c.start.coaches : 0);
+        int d = stepper(dl, ImVec2(px, y + 4.f), pw, "LICZBA WAGONÓW", veh == 2 ? wag : "—", veh == 2 && !lock, false, 60, dt);
+        if (d) c.start.coaches = std::clamp(c.start.coaches + d, 1, sim::kMaxCoaches);
+        const bool pax = veh != 1;
+        const int li = nearest(kLoad, c.settings.load);
+        d = stepper(dl, ImVec2(px, y + 4.f + 82.f), pw, "PASAŻEROWIE", pax ? kLoad[li].name : "—", pax, false, 61, dt);
+        if (d) {
+            c.settings.load = kLoad[step(kLoad, li, d)].v;
+            c.dyn.loadFrac = c.settings.load;
+        }
+    }
+    y += th + 30.f;
+
+    // --- START ---
+    const auto& st = c.world.track().stations();
+    const int nPts = std::min(int(st.size()) + 1, 4);
+    section(dl, ImVec2(x, y), "START", g_row == R_START);
+    y += 24.f;
+    {
+        static const char* imgs[4] = {"start_zajezdnia", "start_1", "start_2", "start_3"};
+        int pick = -1;
+        for (int i = 0; i < nPts; ++i) {
+            const char* name = i == 0 ? "Zajezdnia Siedlce" : st[size_t(i - 1)].name.c_str();
+            const bool en = !lock || i == 0;
+            if (tile(dl, ImVec2(x + float(i) * (sw + gap), y), ImVec2(sw, sth), imgs[i], name, i == 0 ? "tor odstawczy, hala" : "przy peronie",
+                     c.start.point == i, g_row == R_START && c.start.point == i, en, 44 + i, dt, 15.f))
+                pick = i;
+        }
+        if (g_row == R_START && kd != 0 && !lock) pick = std::clamp(c.start.point + kd, 0, nPts - 1);
+        if (pick >= 0) c.start.point = pick;
+        // schemat trasy z punktem startu
+        const float mx = x + float(nPts) * (sw + gap), mwid = avail - float(nPts) * (sw + gap);
+        if (mwid > 120.f) {
+            dl->AddRectFilled(ImVec2(mx, y), ImVec2(mx + mwid, y + sth), IM_COL32(8, 12, 16, 160), 8.f);
+            drawRouteOverview(c, dl, ImVec2(mx + 16.f, y + 14.f), ImVec2(mwid - 32.f, sth - 28.f));
+        }
+    }
+    y += sth + 30.f;
+
+    // --- PORA DNIA / POGODA / STAN (male kafelki) ---
+    {
+        float gx = x;
+        const int ti = nearest(kTimes, c.settings.timeOfDay);
+        section(dl, ImVec2(gx, y), "PORA DNIA", g_row == R_TIME);
+        int pick = -1;
+        for (int i = 0; i < 6; ++i) {
+            char img[16];
+            std::snprintf(img, sizeof(img), "pora_%d", i);
+            if (tile(dl, ImVec2(gx + float(i) * (mw + 10.f), y + 24.f), ImVec2(mw, mh), img, kTimes[i].name, nullptr, ti == i,
+                     g_row == R_TIME && ti == i, true, 48 + i, dt, 12.5f))
+                pick = i;
+        }
+        if (g_row == R_TIME && kd != 0) pick = step(kTimes, ti, kd);
+        if (pick >= 0 && pick != ti) {
+            c.settings.timeOfDay = kTimes[pick].v;
+            c.world.setTimeOfDay(c.settings.timeOfDay);
+        }
+        gx += 6.f * (mw + 10.f) + 26.f;
+
+        const int wi = c.settings.clouds < 0.f ? 1 : nearest(kWeather, c.settings.clouds);
+        section(dl, ImVec2(gx, y), "POGODA", g_row == R_WEATHER);
+        pick = -1;
+        for (int i = 0; i < 3; ++i) {
+            char img[16];
+            std::snprintf(img, sizeof(img), "pogoda_%d", i);
+            if (tile(dl, ImVec2(gx + float(i) * (mw + 10.f), y + 24.f), ImVec2(mw, mh), img, kWeather[i].name, nullptr, wi == i,
+                     g_row == R_WEATHER && wi == i, true, 54 + i, dt, 12.5f))
+                pick = i;
+        }
+        if (g_row == R_WEATHER && kd != 0) pick = step(kWeather, wi, kd);
+        if (pick >= 0) c.settings.clouds = kWeather[pick].v;
+        gx += 3.f * (mw + 10.f) + 26.f;
+
+        section(dl, ImVec2(gx, y), "STAN", g_row == R_STATE);
+        pick = -1;
+        static const char* sImg[2] = {"stan_zimny", "stan_gotowy"};
+        static const char* sName[2] = {"Zimny", "Gotowy"};
+        const int cur = c.start.ready ? 1 : 0;
+        for (int i = 0; i < 2; ++i)
+            if (tile(dl, ImVec2(gx + float(i) * (mw + 10.f), y + 24.f), ImVec2(mw, mh), sImg[i], sName[i], nullptr, cur == i,
+                     g_row == R_STATE && cur == i, !lock || i == 0, 57 + i, dt, 12.5f))
+                pick = i;
+        if (g_row == R_STATE && kd != 0 && !lock) pick = std::clamp(cur + kd, 0, 1);
+        if (pick >= 0) c.start.ready = pick == 1;
     }
 
     // glowna akcja
     const char* go = g_cfgTut ? "ROZPOCZNIJ PORADNIK" : "ROZPOCZNIJ JAZDĘ";
-    ImVec2 gs(tsize(2, 21.f, go).x + 96.f, 58.f), gp(W - x - gs.x, H - 58.f - 48.f);
-    ImGui::SetNextWindowPos(gp);
-    ImGui::SetNextWindowSize(gs);
-    ImGui::Begin("##cfgGo", nullptr, wf | ImGuiWindowFlags_NoScrollbar);
-    bool start = primaryButton(dl, gp, gs, go, dt);
+    const ImVec2 gs(tsize(2, 21.f, go).x + 96.f, 58.f), gp(W - x - gs.x, H - 58.f - 36.f);
+    const bool start = primaryButton(dl, gp, gs, go, dt);
     ImGui::End();
 
     MenuResult res = MenuResult::None;
@@ -368,14 +523,17 @@ bool settingsCapturing() { return g_capAction >= 0; }
 void menuOpenConfig(Context& c, bool tutorial) {
     g_page = 1;
     g_cfgTut = tutorial;
-    g_row = tutorial ? 5 : 3;
+    g_row = tutorial ? 2 : 0;
     if (tutorial) c.start.point = 0, c.start.ready = false, c.start.vehicle = 0;
     c.cam.preview = true;
 }
 
+MenuResult drawMainTiles(Context& c);
+
 MenuResult drawMenu(Context& c, bool paused) {
     if (c.showSettings) return MenuResult::None;  // ustawienia zaslaniaja menu
     if (!paused && g_page == 1) return drawConfig(c);
+    if (!paused) return drawMainTiles(c);
     ImGuiIO& io = ImGui::GetIO();
     const float W = io.DisplaySize.x, H = io.DisplaySize.y, dt = io.DeltaTime;
     ImDrawList* dl = ImGui::GetBackgroundDrawList();
@@ -427,6 +585,56 @@ MenuResult drawMenu(Context& c, bool paused) {
     }
     ImGui::End();
     textS(dl, 0, 13.f, ImVec2(x, H - 42.f), kFaint, paused ? "PAUZA" : "v0.3");
+    return res;
+}
+
+// Menu glowne: duze kafelki z miniaturami (Nowa jazda / Poradnik / Ustawienia), wyjscie jako maly odnosnik.
+MenuResult drawMainTiles(Context& c) {
+    ImGuiIO& io = ImGui::GetIO();
+    const float W = io.DisplaySize.x, H = io.DisplaySize.y, dt = io.DeltaTime;
+    ImDrawList* dl = ImGui::GetBackgroundDrawList();
+    vShade(dl, 0.f, H * 0.35f, W, 0.55f, 0.f);
+    vShade(dl, H * 0.4f, H, W, 0.f, 0.85f);
+    const float x = std::max(40.f, W * 0.045f);
+    drawLogo(dl, x, 44.f);
+    const ImGuiWindowFlags wf = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoSavedSettings |
+                                ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBringToFrontOnFocus;
+    ImGui::SetNextWindowPos(ImVec2(0, 0));
+    ImGui::SetNextWindowSize(io.DisplaySize);
+    ImGui::Begin("##menuK", nullptr, wf);
+    struct K {
+        const char *img, *name, *sub;
+        int kind;  // 1 ustawienia, 2 nowa jazda, 3 poradnik
+    } ks[3] = {{"menu_nowa", "NOWA JAZDA", "pojazd, start, pora dnia, pogoda", 2},
+               {"menu_poradnik", "PORADNIK", "uruchomienie ER75 krok po kroku", 3},
+               {"menu_ustawienia", "USTAWIENIA", "grafika, dźwięk, sterowanie", 1}};
+    const float gap = 18.f, avail = W - 2.f * x;
+    const float tw = std::min(460.f, (avail - 2.f * gap) / 3.f), th = tw * 9.f / 16.f;
+    const float x0 = x, y0 = std::max(H * 0.5f, H - th - 120.f);
+    const bool keys = !c.showHelp;
+    g_sel = std::clamp(g_sel, 0, 2);
+    if (keys && core::keyPressed(core::Key::Right)) g_sel = std::min(g_sel + 1, 2);
+    if (keys && core::keyPressed(core::Key::Left)) g_sel = std::max(g_sel - 1, 0);
+    const bool enter = keys && (core::keyPressed(core::Key::Enter) || core::keyPressed(core::Key::KPEnter));
+    MenuResult res = MenuResult::None;
+    for (int i = 0; i < 3; ++i) {
+        const ImVec2 p(x0 + float(i) * (tw + gap), y0);
+        const bool clicked = tile(dl, p, ImVec2(tw, th), ks[i].img, ks[i].name, ks[i].sub, false, g_sel == i, true, 70 + i, dt, 22.f);
+        if (ImGui::IsMouseHoveringRect(p, ImVec2(p.x + tw, p.y + th))) g_sel = i;
+        if (clicked || (enter && g_sel == i)) {
+            if (ks[i].kind == 1) c.showSettings = true;
+            else menuOpenConfig(c, ks[i].kind == 3);
+        }
+        if (g_sel == i) dl->AddRectFilled(ImVec2(p.x, p.y + th + 6.f), ImVec2(p.x + tw, p.y + th + 9.f), kAccent, 2.f);
+    }
+    // wyjscie: maly odnosnik w prawym dolnym rogu
+    const char* ex = "WYJŚCIE";
+    const ImVec2 es = tsize(1, 15.f, ex), ep(W - x - es.x, H - 44.f);
+    ImGui::SetCursorScreenPos(ImVec2(ep.x - 8.f, ep.y - 6.f));
+    if (ImGui::InvisibleButton("##exit", ImVec2(es.x + 16.f, es.y + 12.f))) res = MenuResult::Quit;
+    textS(dl, 1, 15.f, ep, ImGui::IsItemHovered() ? kWhite : kSoft, ex);
+    ImGui::End();
+    textS(dl, 0, 13.f, ImVec2(x, H - 42.f), kFaint, "v0.4");
     return res;
 }
 

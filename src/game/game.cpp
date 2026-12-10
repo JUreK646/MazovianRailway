@@ -299,6 +299,14 @@ bool Game::init(gfx::Renderer& r, const GameOptions& opt) {
         c.cam.setMode(CamMode::Orbit, true);
         c.cam.presetExt34();
     }
+    // zrzuty/miniatury: bez HUD, wlasne ujecie orbity, zachmurzenie
+    c.hudVisible = opt.param("hud") != "0";
+    if (!opt.param("orbit").empty()) {
+        float o[4] = {-2.0f, 0.22f, 62.f, 0.f};
+        std::sscanf(opt.param("orbit").c_str(), "%f,%f,%f,%f", &o[0], &o[1], &o[2], &o[3]);
+        c.cam.setOrbit(o[0], o[1], o[2], o[3]);
+    }
+    if (!opt.param("clouds").empty()) c.settings.clouds = paramF(opt, "clouds", -1.f);
     if (!opt.param("orbit_dist").empty()) c.cam.setOrbit(paramF(opt, "orbit_yaw", -0.88f), paramF(opt, "orbit_pitch", 0.12f), paramF(opt, "orbit_dist", 31.f), paramF(opt, "focus", -24.f));
     if (!opt.param("yaw").empty() || !opt.param("pitch").empty()) c.cam.setCabLook(paramF(opt, "yaw", 0.f), paramF(opt, "pitch", -0.3f));
     if (opt.param("tutorial") == "1" || tstep > 0) {
@@ -794,8 +802,10 @@ void Game::ui() {
         if (c.fullMap) {
             hud::drawFullMap(c);
         } else {
-            hud::draw(c, c.screen == Screen::Playing ? dt : 0.f);
-            m->tut.ui(c);
+            if (c.hudVisible) {
+                hud::draw(c, c.screen == Screen::Playing ? dt : 0.f);
+                m->tut.ui(c);
+            }
         }
         if (c.screen == Screen::Playing) hud::drawTooltip(c);
         if (c.showStats) {
