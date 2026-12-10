@@ -1,0 +1,796 @@
+{
+ "plik": "x4e638.glb",
+ "wersja": 1,
+ "zrodlo": "X4E_638_Vectron.blend",
+ "wygenerowano": "2026-12-05 13:09:25",
+ "pojazd": "Siemens Vectron MS X4E-638 (91 80 6193 638-4, Beacon Rail)",
+ "uklad": {
+  "opis": "glTF, Y w górę, metry. X = oś lokomotywy (kabina 1 po +X). Z_gl = -Y_blender. Y=0 główka szyny.",
+  "konwersja_z_blendera": "(x, y, z)_gl = (X, Z, -Y)_blender",
+  "dlugosc_po_zderzakach": 18.98,
+  "zderzak_kab1_x": 9.49,
+  "zderzak_kab2_x": -9.49,
+  "rozstaw_czopow": 9.5,
+  "baza_wozka": 3.0,
+  "srednica_kola": 1.25
+ },
+ "dane_techniczne": {
+  "masa_t": 87,
+  "sila_rozruchowa_kN": 300,
+  "moc_kW_AC": 6400,
+  "moc_kW_DC": 6000,
+  "vmax_kmh": 160,
+  "hamulec_ED_kN": 150,
+  "systemy": "AC 15/25 kV + DC 3 kV"
+ },
+ "wozki": [
+  {
+   "nazwa": "Bogie1",
+   "rodzaj": "SF4 napędowy",
+   "pos": [
+    4.75,
+    0.0,
+    -0.0
+   ],
+   "promien_kola": 0.625,
+   "zestawy": [
+    {
+     "nazwa": "Bogie1_WS1",
+     "pos": [
+      3.25,
+      0.625,
+      -0.0
+     ],
+     "parent": "Bogie1"
+    },
+    {
+     "nazwa": "Bogie1_WS2",
+     "pos": [
+      6.25,
+      0.625,
+      -0.0
+     ],
+     "parent": "Bogie1"
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "dzieci": [
+    "Bogie1_Rama",
+    "Bogie1_WS1",
+    "Bogie1_WS2"
+   ],
+   "uwaga": "obrót zestawu = droga / 0.625 m wokół lokalnej osi Z glTF"
+  },
+  {
+   "nazwa": "Bogie2",
+   "rodzaj": "SF4 napędowy",
+   "pos": [
+    -4.75,
+    0.0,
+    -0.0
+   ],
+   "promien_kola": 0.625,
+   "zestawy": [
+    {
+     "nazwa": "Bogie2_WS1",
+     "pos": [
+      -6.25,
+      0.625,
+      -0.0
+     ],
+     "parent": "Bogie2"
+    },
+    {
+     "nazwa": "Bogie2_WS2",
+     "pos": [
+      -3.25,
+      0.625,
+      -0.0
+     ],
+     "parent": "Bogie2"
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "dzieci": [
+    "Bogie2_Rama",
+    "Bogie2_WS1",
+    "Bogie2_WS2"
+   ],
+   "uwaga": "obrót zestawu = droga / 0.625 m wokół lokalnej osi Z glTF"
+  }
+ ],
+ "pantografy": [
+  {
+   "nazwa": "PANTO_A",
+   "rodzaj": "AC 15/25 kV",
+   "glowica_1950": true,
+   "pos_zawiasu": [
+    4.6,
+    4.1185,
+    -0.0
+   ],
+   "klip": "PANTO_A_Podnies",
+   "czas_klipu_s": 2.0,
+   "wysokosc_zlozony_m": 4.248,
+   "wysokosc_max_m": 6.5,
+   "przewod_5_60_m_t_s": 1.201,
+   "tabela_t_wysokosc": [
+    [
+     0.0,
+     4.248
+    ],
+    [
+     0.2,
+     4.473
+    ],
+    [
+     0.4,
+     4.698
+    ],
+    [
+     0.6,
+     4.924
+    ],
+    [
+     0.8,
+     5.149
+    ],
+    [
+     1.0,
+     5.374
+    ],
+    [
+     1.2,
+     5.599
+    ],
+    [
+     1.4,
+     5.824
+    ],
+    [
+     1.6,
+     6.05
+    ],
+    [
+     1.8,
+     6.275
+    ],
+    [
+     2.0,
+     6.5
+    ]
+   ],
+   "wezly": [
+    "PANTO_A_Podstawa",
+    "PANTO_A_RamieDolne",
+    "PANTO_A_RamieGorne",
+    "PANTO_A_Slizgacz"
+   ],
+   "uwaga": "w Polsce (3 kV DC) podnosi się pantograf DC: B (od strony kab.1) lub C (od strony kab.2), zwykle tylny"
+  },
+  {
+   "nazwa": "PANTO_B",
+   "rodzaj": "DC 3 kV",
+   "glowica_1950": true,
+   "pos_zawiasu": [
+    2.3,
+    4.0185,
+    -0.0
+   ],
+   "klip": "PANTO_B_Podnies",
+   "czas_klipu_s": 2.0,
+   "wysokosc_zlozony_m": 4.248,
+   "wysokosc_max_m": 6.5,
+   "przewod_5_60_m_t_s": 1.201,
+   "tabela_t_wysokosc": [
+    [
+     0.0,
+     4.248
+    ],
+    [
+     0.2,
+     4.473
+    ],
+    [
+     0.4,
+     4.698
+    ],
+    [
+     0.6,
+     4.924
+    ],
+    [
+     0.8,
+     5.149
+    ],
+    [
+     1.0,
+     5.374
+    ],
+    [
+     1.2,
+     5.599
+    ],
+    [
+     1.4,
+     5.824
+    ],
+    [
+     1.6,
+     6.05
+    ],
+    [
+     1.8,
+     6.275
+    ],
+    [
+     2.0,
+     6.5
+    ]
+   ],
+   "wezly": [
+    "PANTO_B_Podstawa",
+    "PANTO_B_RamieDolne",
+    "PANTO_B_RamieGorne",
+    "PANTO_B_Slizgacz"
+   ],
+   "uwaga": "w Polsce (3 kV DC) podnosi się pantograf DC: B (od strony kab.1) lub C (od strony kab.2), zwykle tylny"
+  },
+  {
+   "nazwa": "PANTO_D",
+   "rodzaj": "AC 15/25 kV",
+   "glowica_1950": true,
+   "pos_zawiasu": [
+    -4.6,
+    4.1185,
+    -0.0
+   ],
+   "klip": "PANTO_D_Podnies",
+   "czas_klipu_s": 2.0,
+   "wysokosc_zlozony_m": 4.248,
+   "wysokosc_max_m": 6.5,
+   "przewod_5_60_m_t_s": 1.201,
+   "tabela_t_wysokosc": [
+    [
+     0.0,
+     4.248
+    ],
+    [
+     0.2,
+     4.473
+    ],
+    [
+     0.4,
+     4.698
+    ],
+    [
+     0.6,
+     4.924
+    ],
+    [
+     0.8,
+     5.149
+    ],
+    [
+     1.0,
+     5.374
+    ],
+    [
+     1.2,
+     5.599
+    ],
+    [
+     1.4,
+     5.824
+    ],
+    [
+     1.6,
+     6.05
+    ],
+    [
+     1.8,
+     6.275
+    ],
+    [
+     2.0,
+     6.5
+    ]
+   ],
+   "wezly": [
+    "PANTO_D_Podstawa",
+    "PANTO_D_RamieDolne",
+    "PANTO_D_RamieGorne",
+    "PANTO_D_Slizgacz"
+   ],
+   "uwaga": "w Polsce (3 kV DC) podnosi się pantograf DC: B (od strony kab.1) lub C (od strony kab.2), zwykle tylny"
+  },
+  {
+   "nazwa": "PANTO_C",
+   "rodzaj": "DC 3 kV",
+   "glowica_1950": true,
+   "pos_zawiasu": [
+    -2.3,
+    4.0185,
+    -0.0
+   ],
+   "klip": "PANTO_C_Podnies",
+   "czas_klipu_s": 2.0,
+   "wysokosc_zlozony_m": 4.248,
+   "wysokosc_max_m": 6.5,
+   "przewod_5_60_m_t_s": 1.201,
+   "tabela_t_wysokosc": [
+    [
+     0.0,
+     4.248
+    ],
+    [
+     0.2,
+     4.473
+    ],
+    [
+     0.4,
+     4.698
+    ],
+    [
+     0.6,
+     4.924
+    ],
+    [
+     0.8,
+     5.149
+    ],
+    [
+     1.0,
+     5.374
+    ],
+    [
+     1.2,
+     5.599
+    ],
+    [
+     1.4,
+     5.824
+    ],
+    [
+     1.6,
+     6.05
+    ],
+    [
+     1.8,
+     6.275
+    ],
+    [
+     2.0,
+     6.5
+    ]
+   ],
+   "wezly": [
+    "PANTO_C_Podstawa",
+    "PANTO_C_RamieDolne",
+    "PANTO_C_RamieGorne",
+    "PANTO_C_Slizgacz"
+   ],
+   "uwaga": "w Polsce (3 kV DC) podnosi się pantograf DC: B (od strony kab.1) lub C (od strony kab.2), zwykle tylny"
+  }
+ ],
+ "swiatla": [
+  {
+   "nazwa": "LGT_Pozycyjne_1_Yp",
+   "kolor": "bialy",
+   "kabina": 1,
+   "pos": [
+    8.6552,
+    1.846,
+    -1.111
+   ]
+  },
+  {
+   "nazwa": "LGT_Koncowe_1_Yp",
+   "kolor": "czerwony",
+   "kabina": 1,
+   "pos": [
+    8.6355,
+    1.846,
+    -1.1075
+   ]
+  },
+  {
+   "nazwa": "LGT_Czolowe_1_Yp",
+   "kolor": "bialy",
+   "kabina": 1,
+   "pos": [
+    8.6187,
+    1.636,
+    -1.1099
+   ]
+  },
+  {
+   "nazwa": "LGT_Pozycyjne_1_Ym",
+   "kolor": "bialy",
+   "kabina": 1,
+   "pos": [
+    8.6552,
+    1.846,
+    1.111
+   ]
+  },
+  {
+   "nazwa": "LGT_Koncowe_1_Ym",
+   "kolor": "czerwony",
+   "kabina": 1,
+   "pos": [
+    8.6355,
+    1.846,
+    1.1075
+   ]
+  },
+  {
+   "nazwa": "LGT_Czolowe_1_Ym",
+   "kolor": "bialy",
+   "kabina": 1,
+   "pos": [
+    8.6187,
+    1.636,
+    1.1099
+   ]
+  },
+  {
+   "nazwa": "LGT_Gorne_1",
+   "kolor": "bialy",
+   "kabina": 1,
+   "pos": [
+    8.3658,
+    3.62,
+    0.0
+   ]
+  },
+  {
+   "nazwa": "LGT_Pozycyjne_2_Ym",
+   "kolor": "bialy",
+   "kabina": 2,
+   "pos": [
+    -8.6552,
+    1.846,
+    1.111
+   ]
+  },
+  {
+   "nazwa": "LGT_Koncowe_2_Ym",
+   "kolor": "czerwony",
+   "kabina": 2,
+   "pos": [
+    -8.6355,
+    1.846,
+    1.1075
+   ]
+  },
+  {
+   "nazwa": "LGT_Czolowe_2_Ym",
+   "kolor": "bialy",
+   "kabina": 2,
+   "pos": [
+    -8.6187,
+    1.636,
+    1.1099
+   ]
+  },
+  {
+   "nazwa": "LGT_Pozycyjne_2_Yp",
+   "kolor": "bialy",
+   "kabina": 2,
+   "pos": [
+    -8.6552,
+    1.846,
+    -1.111
+   ]
+  },
+  {
+   "nazwa": "LGT_Koncowe_2_Yp",
+   "kolor": "czerwony",
+   "kabina": 2,
+   "pos": [
+    -8.6355,
+    1.846,
+    -1.1075
+   ]
+  },
+  {
+   "nazwa": "LGT_Czolowe_2_Yp",
+   "kolor": "bialy",
+   "kabina": 2,
+   "pos": [
+    -8.6187,
+    1.636,
+    -1.1099
+   ]
+  },
+  {
+   "nazwa": "LGT_Gorne_2",
+   "kolor": "bialy",
+   "kabina": 2,
+   "pos": [
+    -8.3658,
+    3.62,
+    -0.0
+   ]
+  }
+ ],
+ "drzwi": [
+  {
+   "nazwa": "DOOR_C1_Yp",
+   "zawias": [
+    6.398,
+    1.536,
+    -1.4272
+   ],
+   "os": [
+    0,
+    1,
+    0
+   ],
+   "kat_otwarcia_deg": -85,
+   "opis": "drzwi kabiny otwierane do środka"
+  },
+  {
+   "nazwa": "DOOR_C1_Ym",
+   "zawias": [
+    6.398,
+    1.536,
+    1.4272
+   ],
+   "os": [
+    0,
+    1,
+    0
+   ],
+   "kat_otwarcia_deg": 85,
+   "opis": "drzwi kabiny otwierane do środka"
+  },
+  {
+   "nazwa": "DOOR_C2_Ym",
+   "zawias": [
+    -6.398,
+    1.536,
+    1.4272
+   ],
+   "os": [
+    0,
+    1,
+    0
+   ],
+   "kat_otwarcia_deg": -85,
+   "opis": "drzwi kabiny otwierane do środka"
+  },
+  {
+   "nazwa": "DOOR_C2_Yp",
+   "zawias": [
+    -6.398,
+    1.536,
+    -1.4272
+   ],
+   "os": [
+    0,
+    1,
+    0
+   ],
+   "kat_otwarcia_deg": 85,
+   "opis": "drzwi kabiny otwierane do środka"
+  }
+ ],
+ "kamery": [
+  {
+   "nazwa": "CAM_Maszynista_1",
+   "pos": [
+    7.55,
+    2.75,
+    0.6
+   ],
+   "patrzy": "lokalne -X",
+   "pochylenie_deg": -12.0,
+   "fov_poziomy_deg": 90
+  },
+  {
+   "nazwa": "CAM_Maszynista_2",
+   "pos": [
+    -7.55,
+    2.75,
+    -0.6
+   ],
+   "patrzy": "lokalne -X",
+   "pochylenie_deg": -12.0,
+   "fov_poziomy_deg": 90
+  }
+ ],
+ "sterowniki": [
+  {
+   "nazwa": "Cab1_MR_Door.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Lever_V.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Lever_TB.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Lever_AutoBrake.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Lever_DirectBrake.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Lever_Horn.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Pedal_Vigilance.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Seat_Driver.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_Seat_Assistant.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_SunBlind_R.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab1_SunBlind_L.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_MR_Door.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Lever_V.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Lever_TB.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Lever_AutoBrake.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Lever_DirectBrake.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Lever_Horn.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Pedal_Vigilance.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Seat_Driver.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_Seat_Assistant.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_SunBlind_R.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "nazwa": "Cab2_SunBlind_L.001",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "statystyki": {
+  "trojkaty": 256594,
+  "obiekty": 313,
+  "rozmiar_bajtow": 10355644,
+  "lod1_bajtow": 6247192
+ }
+}

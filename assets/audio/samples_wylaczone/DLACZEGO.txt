@@ -1,0 +1,2 @@
+Probki wylaczone 2026-11-29: slychac w nich rozmowy ludzi (nagrania z peronu / z pasazerami).
+Przywrocenie: przenies plik z powrotem do samples/.

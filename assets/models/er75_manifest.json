@@ -1,0 +1,3448 @@
+{
+ "plik": "er75.glb",
+ "wersja": 1,
+ "zrodlo": "ER75_FLIRT.blend",
+ "wygenerowano": "2026-11-28 12:22:12",
+ "uklad": {
+  "opis": "glTF, Y w górę, metry. X = oś składu (kabina A po -X). Z_gl = -Y_blender (Ym = strona +Z_gl). Y=0 główka szyny.",
+  "konwersja_z_blendera": "(x, y, z)_gl = (X, Z, -Y)_blender",
+  "dlugosc_miedzy_sprzegami": 74.278,
+  "sprzeg_A_x": -37.139,
+  "sprzeg_B_x": 37.139
+ },
+ "statystyki": {
+  "trojkaty_rysowane": 1249702,
+  "wg_grup": {
+   "Bogie": 112066,
+   "Nadwozie": 366652,
+   "Kabiny": 88956,
+   "Wnetrze": 682028
+  },
+  "unikalne_siatki": 268,
+  "rozmiar_bajtow": 16938784
+ },
+ "czlony": [
+  {
+   "nazwa": "Car1",
+   "x": -24.1615,
+   "pos": [
+    -24.1615,
+    0,
+    0
+   ],
+   "ext": "Car1_Ext",
+   "int": "Car1_Int",
+   "zakres_x": [
+    -37.139,
+    -16.138
+   ],
+   "czopy": [
+    -32.185,
+    -16.138
+   ]
+  },
+  {
+   "nazwa": "Car2",
+   "x": -8.069,
+   "pos": [
+    -8.069,
+    0,
+    0
+   ],
+   "ext": "Car2_Ext",
+   "int": "Car2_Int",
+   "zakres_x": [
+    -16.138,
+    0.0
+   ],
+   "czopy": [
+    -16.138,
+    0.0
+   ]
+  },
+  {
+   "nazwa": "Car3",
+   "x": 8.069,
+   "pos": [
+    8.069,
+    0,
+    0
+   ],
+   "ext": "Car3_Ext",
+   "int": "Car3_Int",
+   "zakres_x": [
+    0.0,
+    16.138
+   ],
+   "czopy": [
+    0.0,
+    16.138
+   ]
+  },
+  {
+   "nazwa": "Car4",
+   "x": 24.1615,
+   "pos": [
+    24.1615,
+    0,
+    0
+   ],
+   "ext": "Car4_Ext",
+   "int": "Car4_Int",
+   "zakres_x": [
+    16.138,
+    37.139
+   ],
+   "czopy": [
+    16.138,
+    32.185
+   ]
+  }
+ ],
+ "kabiny": {
+  "CAB_A": {
+   "czlon": 1,
+   "rodzic": "Car1_Int",
+   "przod": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "CAB_B": {
+   "czlon": 4,
+   "rodzic": "Car4_Int",
+   "przod": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "wozki": [
+  {
+   "nazwa": "Bogie1",
+   "rodzaj": "napedowy",
+   "pos": [
+    -32.185,
+    0,
+    0
+   ],
+   "promien_kola": 0.43,
+   "zestawy": [
+    {
+     "nazwa": "Bogie1_WS1",
+     "pos": [
+      -33.535,
+      0.43,
+      -0.0
+     ],
+     "parent": "Bogie1"
+    },
+    {
+     "nazwa": "Bogie1_WS2",
+     "pos": [
+      -30.835,
+      0.43,
+      -0.0
+     ],
+     "parent": "Bogie1"
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "dzieci": [
+    "Bogie1_Rama",
+    "Bogie1_WS1",
+    "Bogie1_WS2"
+   ]
+  },
+  {
+   "nazwa": "Bogie2",
+   "rodzaj": "Jakobsa",
+   "pos": [
+    -16.138,
+    0,
+    0
+   ],
+   "promien_kola": 0.375,
+   "zestawy": [
+    {
+     "nazwa": "Bogie2_WS1",
+     "pos": [
+      -17.488,
+      0.375,
+      -0.0
+     ],
+     "parent": "Bogie2"
+    },
+    {
+     "nazwa": "Bogie2_WS2",
+     "pos": [
+      -14.788,
+      0.375,
+      -0.0
+     ],
+     "parent": "Bogie2"
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "dzieci": [
+    "A1_Mieszek_P1",
+    "A1_Oslona_Dachowa_P1",
+    "Bogie2_Rama",
+    "Bogie2_WS1",
+    "Bogie2_WS2"
+   ]
+  },
+  {
+   "nazwa": "Bogie3",
+   "rodzaj": "Jakobsa",
+   "pos": [
+    0.0,
+    0,
+    0
+   ],
+   "promien_kola": 0.375,
+   "zestawy": [
+    {
+     "nazwa": "Bogie3_WS1",
+     "pos": [
+      -1.35,
+      0.375,
+      -0.0
+     ],
+     "parent": "Bogie3"
+    },
+    {
+     "nazwa": "Bogie3_WS2",
+     "pos": [
+      1.35,
+      0.375,
+      -0.0
+     ],
+     "parent": "Bogie3"
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "dzieci": [
+    "A1_Mieszek_P2",
+    "A1_Oslona_Dachowa_P2",
+    "Bogie3_Rama",
+    "Bogie3_WS1",
+    "Bogie3_WS2"
+   ]
+  },
+  {
+   "nazwa": "Bogie4",
+   "rodzaj": "Jakobsa",
+   "pos": [
+    16.138,
+    0,
+    0
+   ],
+   "promien_kola": 0.375,
+   "zestawy": [
+    {
+     "nazwa": "Bogie4_WS1",
+     "pos": [
+      14.788,
+      0.375,
+      -0.0
+     ],
+     "parent": "Bogie4"
+    },
+    {
+     "nazwa": "Bogie4_WS2",
+     "pos": [
+      17.488,
+      0.375,
+      -0.0
+     ],
+     "parent": "Bogie4"
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "dzieci": [
+    "A1_Mieszek_P3",
+    "A1_Oslona_Dachowa_P3",
+    "Bogie4_Rama",
+    "Bogie4_WS1",
+    "Bogie4_WS2"
+   ]
+  },
+  {
+   "nazwa": "Bogie5",
+   "rodzaj": "napedowy",
+   "pos": [
+    32.185,
+    0,
+    0
+   ],
+   "promien_kola": 0.43,
+   "zestawy": [
+    {
+     "nazwa": "Bogie5_WS1",
+     "pos": [
+      33.535,
+      0.43,
+      -0.0
+     ],
+     "parent": "Bogie5"
+    },
+    {
+     "nazwa": "Bogie5_WS2",
+     "pos": [
+      30.835,
+      0.43,
+      0.0
+     ],
+     "parent": "Bogie5"
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "dzieci": [
+    "Bogie5_Rama",
+    "Bogie5_WS1",
+    "Bogie5_WS2"
+   ]
+  }
+ ],
+ "pantografy": [
+  {
+   "nazwa": "PANTO_1",
+   "czlon": 2,
+   "klip": "PANTO_1_Podnies",
+   "czas_klipu": 2.0,
+   "pos": [
+    -15.45,
+    3.99,
+    -0.0
+   ],
+   "wys_glowicy_t0": 4.1501,
+   "wys_glowicy_tk": 6.1579,
+   "t_dla_przewodu_5_60": 1.4008,
+   "animowane_wezly": [
+    "A4_P1_Ramie_Dolne",
+    "A4_P1_Ramie_Gorne",
+    "A4_P1_Slizgacz"
+   ],
+   "tabela_t_wysokosc": [
+    [
+     0.0,
+     4.1501
+    ],
+    [
+     0.1,
+     4.2482
+    ],
+    [
+     0.2,
+     4.3533
+    ],
+    [
+     0.3,
+     4.4598
+    ],
+    [
+     0.4,
+     4.5666
+    ],
+    [
+     0.5,
+     4.6732
+    ],
+    [
+     0.6,
+     4.7794
+    ],
+    [
+     0.7,
+     4.8851
+    ],
+    [
+     0.8,
+     4.99
+    ],
+    [
+     0.9,
+     5.0942
+    ],
+    [
+     1.0,
+     5.1974
+    ],
+    [
+     1.1,
+     5.2997
+    ],
+    [
+     1.2,
+     5.4008
+    ],
+    [
+     1.3,
+     5.5006
+    ],
+    [
+     1.4,
+     5.5992
+    ],
+    [
+     1.5,
+     5.6964
+    ],
+    [
+     1.6,
+     5.792
+    ],
+    [
+     1.7,
+     5.8861
+    ],
+    [
+     1.8,
+     5.9785
+    ],
+    [
+     1.9,
+     6.0691
+    ],
+    [
+     2.0,
+     6.1579
+    ]
+   ],
+   "uwaga": "wysokość = góra nakładek stykowych (Y_gl) w układzie modelu; zależność nieliniowa – interpoluj tabelę"
+  },
+  {
+   "nazwa": "PANTO_2",
+   "czlon": 3,
+   "klip": "PANTO_2_Podnies",
+   "czas_klipu": 2.0,
+   "pos": [
+    15.452,
+    3.99,
+    -0.0
+   ],
+   "wys_glowicy_t0": 4.1501,
+   "wys_glowicy_tk": 6.1579,
+   "t_dla_przewodu_5_60": 1.4008,
+   "animowane_wezly": [
+    "A4_P2_Ramie_Dolne",
+    "A4_P2_Ramie_Gorne",
+    "A4_P2_Slizgacz"
+   ],
+   "tabela_t_wysokosc": [
+    [
+     0.0,
+     4.1501
+    ],
+    [
+     0.1,
+     4.2482
+    ],
+    [
+     0.2,
+     4.3533
+    ],
+    [
+     0.3,
+     4.4598
+    ],
+    [
+     0.4,
+     4.5666
+    ],
+    [
+     0.5,
+     4.6732
+    ],
+    [
+     0.6,
+     4.7794
+    ],
+    [
+     0.7,
+     4.8851
+    ],
+    [
+     0.8,
+     4.99
+    ],
+    [
+     0.9,
+     5.0942
+    ],
+    [
+     1.0,
+     5.1974
+    ],
+    [
+     1.1,
+     5.2997
+    ],
+    [
+     1.2,
+     5.4008
+    ],
+    [
+     1.3,
+     5.5006
+    ],
+    [
+     1.4,
+     5.5992
+    ],
+    [
+     1.5,
+     5.6964
+    ],
+    [
+     1.6,
+     5.792
+    ],
+    [
+     1.7,
+     5.8861
+    ],
+    [
+     1.8,
+     5.9785
+    ],
+    [
+     1.9,
+     6.0691
+    ],
+    [
+     2.0,
+     6.1579
+    ]
+   ],
+   "uwaga": "wysokość = góra nakładek stykowych (Y_gl) w układzie modelu; zależność nieliniowa – interpoluj tabelę"
+  }
+ ],
+ "drzwi": [
+  {
+   "nazwa": "DOOR_C1_1_Ym_a",
+   "szyba": "DOOR_C1_1_Ym_a_Szyba",
+   "czlon": 1,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    -27.40975,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": -27.034,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C1_1_Ym_b",
+   "szyba": "DOOR_C1_1_Ym_b_Szyba",
+   "czlon": 1,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    -26.65825,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": -27.034,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C1_1_Yp_a",
+   "szyba": "DOOR_C1_1_Yp_a_Szyba",
+   "czlon": 1,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    -27.40975,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": -27.034,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C1_1_Yp_b",
+   "szyba": "DOOR_C1_1_Yp_b_Szyba",
+   "czlon": 1,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    -26.65825,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": -27.034,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C1_2_Ym_a",
+   "szyba": "DOOR_C1_2_Ym_a_Szyba",
+   "czlon": 1,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    -21.79475,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": -21.419,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C1_2_Ym_b",
+   "szyba": "DOOR_C1_2_Ym_b_Szyba",
+   "czlon": 1,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    -21.04325,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": -21.419,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C1_2_Yp_a",
+   "szyba": "DOOR_C1_2_Yp_a_Szyba",
+   "czlon": 1,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    -21.79475,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": -21.419,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C1_2_Yp_b",
+   "szyba": "DOOR_C1_2_Yp_b_Szyba",
+   "czlon": 1,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    -21.04325,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": -21.419,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_1_Ym_a",
+   "szyba": "DOOR_C2_1_Ym_a_Szyba",
+   "czlon": 2,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    -11.26175,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": -10.886,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_1_Ym_b",
+   "szyba": "DOOR_C2_1_Ym_b_Szyba",
+   "czlon": 2,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    -10.51025,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": -10.886,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_1_Yp_a",
+   "szyba": "DOOR_C2_1_Yp_a_Szyba",
+   "czlon": 2,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    -11.26175,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": -10.886,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_1_Yp_b",
+   "szyba": "DOOR_C2_1_Yp_b_Szyba",
+   "czlon": 2,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    -10.51025,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": -10.886,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_2_Ym_a",
+   "szyba": "DOOR_C2_2_Ym_a_Szyba",
+   "czlon": 2,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    -5.64675,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": -5.271,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_2_Ym_b",
+   "szyba": "DOOR_C2_2_Ym_b_Szyba",
+   "czlon": 2,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    -4.89525,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": -5.271,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_2_Yp_a",
+   "szyba": "DOOR_C2_2_Yp_a_Szyba",
+   "czlon": 2,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    -5.64675,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": -5.271,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C2_2_Yp_b",
+   "szyba": "DOOR_C2_2_Yp_b_Szyba",
+   "czlon": 2,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    -4.89525,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": -5.271,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_1_Ym_a",
+   "szyba": "DOOR_C3_1_Ym_a_Szyba",
+   "czlon": 3,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    4.89525,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": 5.271,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_1_Ym_b",
+   "szyba": "DOOR_C3_1_Ym_b_Szyba",
+   "czlon": 3,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    5.64675,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": 5.271,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_1_Yp_a",
+   "szyba": "DOOR_C3_1_Yp_a_Szyba",
+   "czlon": 3,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    4.89525,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": 5.271,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_1_Yp_b",
+   "szyba": "DOOR_C3_1_Yp_b_Szyba",
+   "czlon": 3,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    5.64675,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": 5.271,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_2_Ym_a",
+   "szyba": "DOOR_C3_2_Ym_a_Szyba",
+   "czlon": 3,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    10.51025,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": 10.886,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_2_Ym_b",
+   "szyba": "DOOR_C3_2_Ym_b_Szyba",
+   "czlon": 3,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    11.26175,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": 10.886,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_2_Yp_a",
+   "szyba": "DOOR_C3_2_Yp_a_Szyba",
+   "czlon": 3,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    10.51025,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": 10.886,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C3_2_Yp_b",
+   "szyba": "DOOR_C3_2_Yp_b_Szyba",
+   "czlon": 3,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    11.26175,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": 10.886,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_1_Ym_a",
+   "szyba": "DOOR_C4_1_Ym_a_Szyba",
+   "czlon": 4,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    21.04325,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": 21.419,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_1_Ym_b",
+   "szyba": "DOOR_C4_1_Ym_b_Szyba",
+   "czlon": 4,
+   "nr": 1,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    21.79475,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": 21.419,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_1_Yp_a",
+   "szyba": "DOOR_C4_1_Yp_a_Szyba",
+   "czlon": 4,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    21.04325,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": 21.419,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_1_Yp_b",
+   "szyba": "DOOR_C4_1_Yp_b_Szyba",
+   "czlon": 4,
+   "nr": 1,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    21.79475,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": 21.419,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_2_Ym_a",
+   "szyba": "DOOR_C4_2_Ym_a_Szyba",
+   "czlon": 4,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "a",
+   "pos": [
+    26.65825,
+    1.9595,
+    1.42
+   ],
+   "os_drzwi_x": 27.034,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_2_Ym_b",
+   "szyba": "DOOR_C4_2_Ym_b_Szyba",
+   "czlon": 4,
+   "nr": 2,
+   "strona": "Ym",
+   "skrzydlo": "b",
+   "pos": [
+    27.40975,
+    1.9595,
+    1.41575
+   ],
+   "os_drzwi_x": 27.034,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_2_Yp_a",
+   "szyba": "DOOR_C4_2_Yp_a_Szyba",
+   "czlon": 4,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "a",
+   "pos": [
+    26.65825,
+    1.9595,
+    -1.42
+   ],
+   "os_drzwi_x": 27.034,
+   "przesuw_lokalny": [
+    -0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "nazwa": "DOOR_C4_2_Yp_b",
+   "szyba": "DOOR_C4_2_Yp_b_Szyba",
+   "czlon": 4,
+   "nr": 2,
+   "strona": "Yp",
+   "skrzydlo": "b",
+   "pos": [
+    27.40975,
+    1.9595,
+    -1.41575
+   ],
+   "os_drzwi_x": 27.034,
+   "przesuw_lokalny": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "odsuniecie_lokalne": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  }
+ ],
+ "swiatla": [
+  {
+   "nazwa": "LGT_Czolowe_A",
+   "rodzaj": "Czolowe",
+   "kabina": "A",
+   "pos": [
+    -36.56314,
+    1.67927,
+    -0.0
+   ],
+   "kierunek": [
+    -1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1.0,
+    0.97,
+    0.9
+   ],
+   "lampy": [
+    [
+     -36.56314,
+     1.67927,
+     -0.59523
+    ],
+    [
+     -36.56314,
+     1.67927,
+     0.59523
+    ]
+   ],
+   "rodzic": "Car1_Ext"
+  },
+  {
+   "nazwa": "LGT_Gorne_A",
+   "rodzaj": "Gorne",
+   "kabina": "A",
+   "pos": [
+    -35.05934,
+    3.90171,
+    -0.0
+   ],
+   "kierunek": [
+    -1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1.0,
+    0.97,
+    0.9
+   ],
+   "lampy": [
+    [
+     -35.05934,
+     3.90171,
+     -0.0
+    ]
+   ],
+   "rodzic": "Car1_Ext"
+  },
+  {
+   "nazwa": "LGT_Koncowe_A",
+   "rodzaj": "Koncowe",
+   "kabina": "A",
+   "pos": [
+    -36.48969,
+    1.70674,
+    -0.0
+   ],
+   "kierunek": [
+    -1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1.0,
+    0.05,
+    0.03
+   ],
+   "lampy": [
+    [
+     -36.4905,
+     1.69999,
+     -0.77762
+    ],
+    [
+     -36.48389,
+     1.7612,
+     -0.77797
+    ],
+    [
+     -36.4905,
+     1.69999,
+     0.77762
+    ],
+    [
+     -36.48389,
+     1.7612,
+     0.77797
+    ]
+   ],
+   "rodzic": "Car1_Ext"
+  },
+  {
+   "nazwa": "LGT_Czolowe_B",
+   "rodzaj": "Czolowe",
+   "kabina": "B",
+   "pos": [
+    36.56314,
+    1.67927,
+    0.0
+   ],
+   "kierunek": [
+    1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1.0,
+    0.97,
+    0.9
+   ],
+   "lampy": [
+    [
+     36.56314,
+     1.67927,
+     0.59524
+    ],
+    [
+     36.56314,
+     1.67927,
+     -0.59523
+    ]
+   ],
+   "rodzic": "Car4_Ext"
+  },
+  {
+   "nazwa": "LGT_Gorne_B",
+   "rodzaj": "Gorne",
+   "kabina": "B",
+   "pos": [
+    35.05934,
+    3.90171,
+    0.0
+   ],
+   "kierunek": [
+    1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1.0,
+    0.97,
+    0.9
+   ],
+   "lampy": [
+    [
+     35.05934,
+     3.90171,
+     0.0
+    ]
+   ],
+   "rodzic": "Car4_Ext"
+  },
+  {
+   "nazwa": "LGT_Koncowe_B",
+   "rodzaj": "Koncowe",
+   "kabina": "B",
+   "pos": [
+    36.48969,
+    1.70674,
+    0.0
+   ],
+   "kierunek": [
+    1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1.0,
+    0.05,
+    0.03
+   ],
+   "lampy": [
+    [
+     36.4905,
+     1.69999,
+     0.77762
+    ],
+    [
+     36.48389,
+     1.7612,
+     0.77797
+    ],
+    [
+     36.4905,
+     1.69999,
+     -0.77762
+    ],
+    [
+     36.48389,
+     1.7612,
+     -0.77797
+    ]
+   ],
+   "rodzic": "Car4_Ext"
+  },
+  {
+   "nazwa": "LGT_Wyswietlacz_A",
+   "rodzaj": "Wyswietlacz",
+   "kabina": "A",
+   "pos": [
+    -35.47665,
+    3.51408,
+    -0.0
+   ],
+   "kierunek": [
+    -1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1,
+    0.6,
+    0.1
+   ],
+   "lampy": [
+    [
+     -35.47665,
+     3.51408,
+     -0.0
+    ]
+   ],
+   "rodzic": "Car1_Ext"
+  },
+  {
+   "nazwa": "LGT_Wyswietlacz_B",
+   "rodzaj": "Wyswietlacz",
+   "kabina": "B",
+   "pos": [
+    35.47665,
+    3.51408,
+    0.0
+   ],
+   "kierunek": [
+    1.0,
+    0,
+    0
+   ],
+   "kolor": [
+    1,
+    0.6,
+    0.1
+   ],
+   "lampy": [
+    [
+     35.47665,
+     3.51408,
+     0.0
+    ]
+   ],
+   "rodzic": "Car4_Ext"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_C1",
+   "rodzaj": "Wnetrze",
+   "kabina": null,
+   "pos": [
+    -24.202,
+    3.22855,
+    -0.0
+   ],
+   "kierunek": [
+    0,
+    -1,
+    0
+   ],
+   "kolor": [
+    1,
+    0.98,
+    0.94
+   ],
+   "lampy": [
+    [
+     -24.202,
+     3.22855,
+     -0.0
+    ]
+   ],
+   "rodzic": "Car1_Int",
+   "dlugosc": 14.636
+  },
+  {
+   "nazwa": "LGT_Wnetrze_C2",
+   "rodzaj": "Wnetrze",
+   "kabina": null,
+   "pos": [
+    -8.061,
+    3.22855,
+    -0.0
+   ],
+   "kierunek": [
+    0,
+    -1,
+    0
+   ],
+   "kolor": [
+    1,
+    0.98,
+    0.94
+   ],
+   "lampy": [
+    [
+     -8.061,
+     3.22855,
+     -0.0
+    ]
+   ],
+   "rodzic": "Car2_Int",
+   "dlugosc": 14.634
+  },
+  {
+   "nazwa": "LGT_Wnetrze_C3",
+   "rodzaj": "Wnetrze",
+   "kabina": null,
+   "pos": [
+    8.0705,
+    3.22855,
+    -0.0
+   ],
+   "kierunek": [
+    0,
+    -1,
+    0
+   ],
+   "kolor": [
+    1,
+    0.98,
+    0.94
+   ],
+   "lampy": [
+    [
+     8.0705,
+     3.22855,
+     -0.0
+    ]
+   ],
+   "rodzic": "Car3_Int",
+   "dlugosc": 14.635
+  },
+  {
+   "nazwa": "LGT_Wnetrze_C4",
+   "rodzaj": "Wnetrze",
+   "kabina": null,
+   "pos": [
+    24.202,
+    3.22855,
+    -0.0
+   ],
+   "kierunek": [
+    0,
+    -1,
+    0
+   ],
+   "kolor": [
+    1,
+    0.98,
+    0.94
+   ],
+   "lampy": [
+    [
+     24.202,
+     3.22855,
+     -0.0
+    ]
+   ],
+   "rodzic": "Car4_Int",
+   "dlugosc": 14.636
+  }
+ ],
+ "kamery": [
+  {
+   "nazwa": "CAM_Maszynista_A",
+   "kabina": "A",
+   "pos": [
+    -34.86,
+    2.35,
+    -0.0
+   ],
+   "przod": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "przod_lokalny": [
+    -1,
+    0,
+    0
+   ],
+   "pochylenie_deg": -22.78,
+   "fov_poziomy_deg": 96.73
+  },
+  {
+   "nazwa": "CAM_Maszynista_B",
+   "kabina": "B",
+   "pos": [
+    34.86,
+    2.35,
+    0.0
+   ],
+   "przod": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "przod_lokalny": [
+    -1,
+    0,
+    0
+   ],
+   "pochylenie_deg": -22.78,
+   "fov_poziomy_deg": 96.73
+  }
+ ],
+ "sterowniki": [
+  {
+   "nazwa": "CTL_KluczKabiny_A",
+   "baza": "CTL_KluczKabiny",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.55228,
+    2.11707,
+    -1.01153
+   ],
+   "typ": "klucz",
+   "opis": "Klucz kabiny – aktywacja pulpitu (obrót w prawo)",
+   "zrodlo": "wydzielony z C2_Przyrzady",
+   "os_lokalna": [
+    -0.69427,
+    -0.42262,
+    -0.58256
+   ],
+   "os_model": [
+    -0.69427,
+    -0.42262,
+    -0.58256
+   ],
+   "kat_min": 0.0,
+   "kat_max": 90.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": 0.0,
+    "zal": 90.0
+   }
+  },
+  {
+   "nazwa": "CTL_KluczKabiny_B",
+   "baza": "CTL_KluczKabiny",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.55228,
+    2.11707,
+    1.01153
+   ],
+   "typ": "klucz",
+   "opis": "Klucz kabiny – aktywacja pulpitu (obrót w prawo)",
+   "zrodlo": "wydzielony z C2_Przyrzady",
+   "os_lokalna": [
+    -0.69427,
+    -0.42262,
+    -0.58256
+   ],
+   "os_model": [
+    0.69427,
+    -0.42262,
+    0.58256
+   ],
+   "kat_min": 0.0,
+   "kat_max": 90.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": 0.0,
+    "zal": 90.0
+   }
+  },
+  {
+   "nazwa": "CTL_Bateria_A",
+   "baza": "CTL_Bateria",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.59148,
+    2.052,
+    -0.90214
+   ],
+   "typ": "przelacznik",
+   "opis": "Bateria – załącz / wyłącz",
+   "zrodlo": "wydzielony z C2_Przyrzady",
+   "os_lokalna": [
+    0.64279,
+    0.0,
+    -0.76604
+   ],
+   "os_model": [
+    0.64279,
+    0.0,
+    -0.76604
+   ],
+   "kat_min": -25.0,
+   "kat_max": 25.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": -25.0,
+    "zal": 25.0
+   }
+  },
+  {
+   "nazwa": "CTL_Bateria_B",
+   "baza": "CTL_Bateria",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.59148,
+    2.052,
+    0.90214
+   ],
+   "typ": "przelacznik",
+   "opis": "Bateria – załącz / wyłącz",
+   "zrodlo": "wydzielony z C2_Przyrzady",
+   "os_lokalna": [
+    0.64279,
+    0.0,
+    -0.76604
+   ],
+   "os_model": [
+    -0.64279,
+    0.0,
+    0.76604
+   ],
+   "kat_min": -25.0,
+   "kat_max": 25.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": -25.0,
+    "zal": 25.0
+   }
+  },
+  {
+   "nazwa": "CTL_PantografGora_A",
+   "baza": "CTL_PantografGora",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.685,
+    1.94295,
+    0.54
+   ],
+   "typ": "przycisk",
+   "opis": "Pantograf – podnieś",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_PantografGora_B",
+   "baza": "CTL_PantografGora",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.685,
+    1.94295,
+    -0.54
+   ],
+   "typ": "przycisk",
+   "opis": "Pantograf – podnieś",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_PantografDol_A",
+   "baza": "CTL_PantografDol",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.685,
+    1.94295,
+    0.512
+   ],
+   "typ": "przycisk",
+   "opis": "Pantograf – opuść",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_PantografDol_B",
+   "baza": "CTL_PantografDol",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.685,
+    1.94295,
+    -0.512
+   ],
+   "typ": "przycisk",
+   "opis": "Pantograf – opuść",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_WSZal_A",
+   "baza": "CTL_WSZal",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.685,
+    1.94295,
+    0.484
+   ],
+   "typ": "przycisk",
+   "opis": "Wyłącznik szybki – załącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_WSZal_B",
+   "baza": "CTL_WSZal",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.685,
+    1.94295,
+    -0.484
+   ],
+   "typ": "przycisk",
+   "opis": "Wyłącznik szybki – załącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_WSWyl_A",
+   "baza": "CTL_WSWyl",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.685,
+    1.94295,
+    0.456
+   ],
+   "typ": "przycisk",
+   "opis": "Wyłącznik szybki – wyłącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_WSWyl_B",
+   "baza": "CTL_WSWyl",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.685,
+    1.94295,
+    -0.456
+   ],
+   "typ": "przycisk",
+   "opis": "Wyłącznik szybki – wyłącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_Przetwornica_A",
+   "baza": "CTL_Przetwornica",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.685,
+    1.94295,
+    0.428
+   ],
+   "typ": "przycisk",
+   "opis": "Przetwornica statyczna – załącz/wyłącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "zatrzaskowy"
+  },
+  {
+   "nazwa": "CTL_Przetwornica_B",
+   "baza": "CTL_Przetwornica",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.685,
+    1.94295,
+    -0.428
+   ],
+   "typ": "przycisk",
+   "opis": "Przetwornica statyczna – załącz/wyłącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "zatrzaskowy"
+  },
+  {
+   "nazwa": "CTL_Sprezarka_A",
+   "baza": "CTL_Sprezarka",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.685,
+    1.94295,
+    0.4
+   ],
+   "typ": "przycisk",
+   "opis": "Sprężarka główna – załącz/wyłącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "zatrzaskowy"
+  },
+  {
+   "nazwa": "CTL_Sprezarka_B",
+   "baza": "CTL_Sprezarka",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.685,
+    1.94295,
+    -0.4
+   ],
+   "typ": "przycisk",
+   "opis": "Sprężarka główna – załącz/wyłącz",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "zatrzaskowy"
+  },
+  {
+   "nazwa": "CTL_Swiatla_A",
+   "baza": "CTL_Swiatla",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.79,
+    1.9346,
+    0.7
+   ],
+   "typ": "obrotowy",
+   "opis": "Przełącznik świateł zewnętrznych",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": -45.0,
+   "kat_max": 90.0,
+   "skok": 0.0,
+   "pozycje": {
+    "koncowe": -45.0,
+    "wyl": 0.0,
+    "dzienne": 45.0,
+    "drogowe": 90.0
+   }
+  },
+  {
+   "nazwa": "CTL_Swiatla_B",
+   "baza": "CTL_Swiatla",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.79,
+    1.9346,
+    -0.7
+   ],
+   "typ": "obrotowy",
+   "opis": "Przełącznik świateł zewnętrznych",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": -45.0,
+   "kat_max": 90.0,
+   "skok": 0.0,
+   "pozycje": {
+    "koncowe": -45.0,
+    "wyl": 0.0,
+    "dzienne": 45.0,
+    "drogowe": 90.0
+   }
+  },
+  {
+   "nazwa": "CTL_Kierunek_A",
+   "baza": "CTL_Kierunek",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.69206,
+    1.93846,
+    -0.47997
+   ],
+   "typ": "przelacznik",
+   "opis": "Nastawnik kierunku jazdy (tył – 0 – przód)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.02666,
+    -0.99964,
+    0.0
+   ],
+   "os_model": [
+    -0.02666,
+    -0.99964,
+    -0.0
+   ],
+   "kat_min": -40.0,
+   "kat_max": 40.0,
+   "skok": 0.0,
+   "pozycje": {
+    "tyl": -40.0,
+    "zero": 0.0,
+    "przod": 40.0
+   }
+  },
+  {
+   "nazwa": "CTL_Kierunek_B",
+   "baza": "CTL_Kierunek",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.69206,
+    1.93846,
+    0.47997
+   ],
+   "typ": "przelacznik",
+   "opis": "Nastawnik kierunku jazdy (tył – 0 – przód)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.02666,
+    -0.99964,
+    0.0
+   ],
+   "os_model": [
+    0.02666,
+    -0.99964,
+    -0.0
+   ],
+   "kat_min": -40.0,
+   "kat_max": 40.0,
+   "skok": 0.0,
+   "pozycje": {
+    "tyl": -40.0,
+    "zero": 0.0,
+    "przod": 40.0
+   }
+  },
+  {
+   "nazwa": "CTL_HamPostojowy_A",
+   "baza": "CTL_HamPostojowy",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.655,
+    1.94295,
+    0.54
+   ],
+   "typ": "przycisk",
+   "opis": "Hamulec postojowy – zahamuj / odhamuj",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "zatrzaskowy"
+  },
+  {
+   "nazwa": "CTL_HamPostojowy_B",
+   "baza": "CTL_HamPostojowy",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.655,
+    1.94295,
+    -0.54
+   ],
+   "typ": "przycisk",
+   "opis": "Hamulec postojowy – zahamuj / odhamuj",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "zatrzaskowy"
+  },
+  {
+   "nazwa": "CTL_Nastawnik_A",
+   "baza": "CTL_Nastawnik",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.52,
+    1.9313,
+    -0.37
+   ],
+   "typ": "dzwignia",
+   "opis": "Nastawnik jazdy i hamowania (od siebie – jazda, do siebie – hamowanie)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "os_model": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "kat_min": -25.0,
+   "kat_max": 25.0,
+   "skok": 0.0,
+   "pozycje": {
+    "hamowanie_max": -25.0,
+    "zero": 0.0,
+    "jazda_max": 25.0
+   }
+  },
+  {
+   "nazwa": "CTL_Nastawnik_B",
+   "baza": "CTL_Nastawnik",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.52,
+    1.9313,
+    0.37
+   ],
+   "typ": "dzwignia",
+   "opis": "Nastawnik jazdy i hamowania (od siebie – jazda, do siebie – hamowanie)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "os_model": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "kat_min": -25.0,
+   "kat_max": 25.0,
+   "skok": 0.0,
+   "pozycje": {
+    "hamowanie_max": -25.0,
+    "zero": 0.0,
+    "jazda_max": 25.0
+   }
+  },
+  {
+   "nazwa": "CTL_ZaworHamulca_A",
+   "baza": "CTL_ZaworHamulca",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.30466,
+    1.76259,
+    0.51
+   ],
+   "typ": "obrotowy",
+   "opis": "Zawór hamulca zespolonego (kurek maszynisty)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.83511,
+    -0.55008,
+    -0.0
+   ],
+   "os_model": [
+    -0.83511,
+    -0.55008,
+    -0.0
+   ],
+   "kat_min": -30.0,
+   "kat_max": 120.0,
+   "skok": 0.0,
+   "pozycje": {
+    "napelnianie": -30.0,
+    "jazda": 0.0,
+    "odciecie": 20.0,
+    "hamowanie_min": 35.0,
+    "hamowanie_max": 85.0,
+    "nagle": 120.0
+   }
+  },
+  {
+   "nazwa": "CTL_ZaworHamulca_B",
+   "baza": "CTL_ZaworHamulca",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.30466,
+    1.76259,
+    -0.51
+   ],
+   "typ": "obrotowy",
+   "opis": "Zawór hamulca zespolonego (kurek maszynisty)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.83511,
+    -0.55008,
+    -0.0
+   ],
+   "os_model": [
+    0.83511,
+    -0.55008,
+    -0.0
+   ],
+   "kat_min": -30.0,
+   "kat_max": 120.0,
+   "skok": 0.0,
+   "pozycje": {
+    "napelnianie": -30.0,
+    "jazda": 0.0,
+    "odciecie": 20.0,
+    "hamowanie_min": 35.0,
+    "hamowanie_max": 85.0,
+    "nagle": 120.0
+   }
+  },
+  {
+   "nazwa": "CTL_Czuwak_A",
+   "baza": "CTL_Czuwak",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.74,
+    1.96109,
+    0.615
+   ],
+   "typ": "przycisk",
+   "opis": "Czuwak – potwierdzenie (SHP/CA)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.008,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_Czuwak_B",
+   "baza": "CTL_Czuwak",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.74,
+    1.96109,
+    -0.615
+   ],
+   "typ": "przycisk",
+   "opis": "Czuwak – potwierdzenie (SHP/CA)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.008,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_Syrena_A",
+   "baza": "CTL_Syrena",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.29,
+    1.95273,
+    -0.69
+   ],
+   "typ": "przycisk",
+   "opis": "Syrena (sygnał Rp)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.006,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_Syrena_B",
+   "baza": "CTL_Syrena",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.29,
+    1.95273,
+    0.69
+   ],
+   "typ": "przycisk",
+   "opis": "Syrena (sygnał Rp)",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.006,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_DrzwiL_A",
+   "baza": "CTL_DrzwiL",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.655,
+    1.94295,
+    0.512
+   ],
+   "typ": "przycisk",
+   "opis": "Drzwi lewe – zwolnienie",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_DrzwiL_B",
+   "baza": "CTL_DrzwiL",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.655,
+    1.94295,
+    -0.512
+   ],
+   "typ": "przycisk",
+   "opis": "Drzwi lewe – zwolnienie",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_DrzwiP_A",
+   "baza": "CTL_DrzwiP",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.3,
+    1.907,
+    -1.0
+   ],
+   "typ": "przycisk",
+   "opis": "Drzwi prawe – zwolnienie",
+   "zrodlo": "dodany przez G4 (brak w geometrii C2)",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_DrzwiP_B",
+   "baza": "CTL_DrzwiP",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.3,
+    1.907,
+    1.0
+   ],
+   "typ": "przycisk",
+   "opis": "Drzwi prawe – zwolnienie",
+   "zrodlo": "dodany przez G4 (brak w geometrii C2)",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_DrzwiZamknij_A",
+   "baza": "CTL_DrzwiZamknij",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.655,
+    1.94295,
+    0.456
+   ],
+   "typ": "przycisk",
+   "opis": "Drzwi – zamknij wszystkie",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_DrzwiZamknij_B",
+   "baza": "CTL_DrzwiZamknij",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.655,
+    1.94295,
+    -0.456
+   ],
+   "typ": "przycisk",
+   "opis": "Drzwi – zamknij wszystkie",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "os_model": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.004,
+   "tryb": "chwilowy"
+  },
+  {
+   "nazwa": "CTL_Wycieraczki_A",
+   "baza": "CTL_Wycieraczki",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.58232,
+    1.93554,
+    -0.56409
+   ],
+   "typ": "obrotowy",
+   "opis": "Wycieraczki",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.02666,
+    -0.99964,
+    0.0
+   ],
+   "os_model": [
+    -0.02666,
+    -0.99964,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 90.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": 0.0,
+    "interwal": 30.0,
+    "wolno": 60.0,
+    "szybko": 90.0
+   }
+  },
+  {
+   "nazwa": "CTL_Wycieraczki_B",
+   "baza": "CTL_Wycieraczki",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.58232,
+    1.93554,
+    0.56409
+   ],
+   "typ": "obrotowy",
+   "opis": "Wycieraczki",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    -0.02666,
+    -0.99964,
+    0.0
+   ],
+   "os_model": [
+    0.02666,
+    -0.99964,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 90.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": 0.0,
+    "interwal": 30.0,
+    "wolno": 60.0,
+    "szybko": 90.0
+   }
+  },
+  {
+   "nazwa": "CTL_Oswietlenie_A",
+   "baza": "CTL_Oswietlenie",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.8,
+    1.94493,
+    0.58
+   ],
+   "typ": "przelacznik",
+   "opis": "Oświetlenie kabiny i przedziałów",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "os_model": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "kat_min": -20.0,
+   "kat_max": 20.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": -20.0,
+    "zal": 20.0
+   }
+  },
+  {
+   "nazwa": "CTL_Oswietlenie_B",
+   "baza": "CTL_Oswietlenie",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.8,
+    1.94493,
+    -0.58
+   ],
+   "typ": "przelacznik",
+   "opis": "Oświetlenie kabiny i przedziałów",
+   "zrodlo": "wydzielony z C2_Sterowniki",
+   "os_lokalna": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "os_model": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "kat_min": -20.0,
+   "kat_max": 20.0,
+   "skok": 0.0,
+   "pozycje": {
+    "wyl": -20.0,
+    "zal": 20.0
+   }
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "IND_Predkosc_A",
+   "baza": "IND_Predkosc",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.94678,
+    2.14261,
+    -0.006
+   ],
+   "typ": "wskaznik",
+   "opis": "Prędkościomierz",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    -0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 160.0,
+   "jednostka": "km/h"
+  },
+  {
+   "nazwa": "IND_Predkosc_B",
+   "baza": "IND_Predkosc",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.94678,
+    2.14261,
+    0.006
+   ],
+   "typ": "wskaznik",
+   "opis": "Prędkościomierz",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 160.0,
+   "jednostka": "km/h"
+  },
+  {
+   "nazwa": "IND_PG_A",
+   "baza": "IND_PG",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.93362,
+    2.13489,
+    -0.32
+   ],
+   "typ": "wskaznik",
+   "opis": "Ciśnienie w przewodzie głównym (PG)",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    -0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 10.0,
+   "jednostka": "bar"
+  },
+  {
+   "nazwa": "IND_PG_B",
+   "baza": "IND_PG",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.93362,
+    2.13489,
+    0.32
+   ],
+   "typ": "wskaznik",
+   "opis": "Ciśnienie w przewodzie głównym (PG)",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 10.0,
+   "jednostka": "bar"
+  },
+  {
+   "nazwa": "IND_ZG_A",
+   "baza": "IND_ZG",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.93362,
+    2.13489,
+    -0.32
+   ],
+   "typ": "wskaznik",
+   "opis": "Ciśnienie w zbiorniku głównym (ZG), biała wskazówka",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    -0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 10.0,
+   "jednostka": "bar"
+  },
+  {
+   "nazwa": "IND_ZG_B",
+   "baza": "IND_ZG",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.93362,
+    2.13489,
+    0.32
+   ],
+   "typ": "wskaznik",
+   "opis": "Ciśnienie w zbiorniku głównym (ZG), biała wskazówka",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 10.0,
+   "jednostka": "bar"
+  },
+  {
+   "nazwa": "IND_CH_A",
+   "baza": "IND_CH",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.92892,
+    2.12606,
+    -0.46
+   ],
+   "typ": "wskaznik",
+   "opis": "Ciśnienie w cylindrach hamulcowych (CH)",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    -0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 10.0,
+   "jednostka": "bar"
+  },
+  {
+   "nazwa": "IND_CH_B",
+   "baza": "IND_CH",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.92892,
+    2.12606,
+    0.46
+   ],
+   "typ": "wskaznik",
+   "opis": "Ciśnienie w cylindrach hamulcowych (CH)",
+   "zrodlo": "wydzielony z C2_Przyrzady (spoczynek = wartosc minimalna)",
+   "os_lokalna": [
+    -0.88295,
+    -0.46947,
+    0.0
+   ],
+   "os_model": [
+    0.88295,
+    -0.46947,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 270.0,
+   "skok": 0.0,
+   "tryb": "wskazowka",
+   "wartosc_min": 0.0,
+   "wartosc_max": 10.0,
+   "jednostka": "bar"
+  },
+  {
+   "nazwa": "SCR_TFT1_A",
+   "baza": "SCR_TFT1",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.94847,
+    2.1134,
+    0.268
+   ],
+   "typ": "ekran",
+   "opis": "Ekran TFT1 – diagnostyka / prędkość zadana",
+   "zrodlo": null
+  },
+  {
+   "nazwa": "SCR_TFT1_B",
+   "baza": "SCR_TFT1",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.94847,
+    2.1134,
+    -0.268
+   ],
+   "typ": "ekran",
+   "opis": "Ekran TFT1 – diagnostyka / prędkość zadana",
+   "zrodlo": null
+  },
+  {
+   "nazwa": "SCR_TFT2_A",
+   "baza": "SCR_TFT2",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.82426,
+    2.08487,
+    -0.64978
+   ],
+   "typ": "ekran",
+   "opis": "Ekran TFT2 – PIXY / ETCS",
+   "zrodlo": null
+  },
+  {
+   "nazwa": "SCR_TFT2_B",
+   "baza": "SCR_TFT2",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.82426,
+    2.08487,
+    0.64978
+   ],
+   "typ": "ekran",
+   "opis": "Ekran TFT2 – PIXY / ETCS",
+   "zrodlo": null
+  },
+  {
+   "nazwa": "IND_Napiecie_A",
+   "baza": "IND_Napiecie",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.85291,
+    1.94752,
+    -0.31038
+   ],
+   "typ": "wskaznik",
+   "opis": "Napięcie sieci trakcyjnej (słupek 0–4 kV; skala Y = U/4 kV)",
+   "zrodlo": "dodany przez G4 na tarczy C2_Wskazniki_Slupkowe",
+   "os_lokalna": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "os_model": [
+    -0.46948,
+    0.88294,
+    0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.0,
+   "tryb": "slupek",
+   "wartosc_min": 0.0,
+   "wartosc_max": 4.0,
+   "jednostka": "kV",
+   "skala_min": 0.0,
+   "skala_max": 1.0
+  },
+  {
+   "nazwa": "IND_Napiecie_B",
+   "baza": "IND_Napiecie",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.85291,
+    1.94752,
+    0.31038
+   ],
+   "typ": "wskaznik",
+   "opis": "Napięcie sieci trakcyjnej (słupek 0–4 kV; skala Y = U/4 kV)",
+   "zrodlo": "dodany przez G4 na tarczy C2_Wskazniki_Slupkowe",
+   "os_lokalna": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "os_model": [
+    0.46948,
+    0.88294,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.0,
+   "tryb": "slupek",
+   "wartosc_min": 0.0,
+   "wartosc_max": 4.0,
+   "jednostka": "kV",
+   "skala_min": 0.0,
+   "skala_max": 1.0
+  },
+  {
+   "nazwa": "IND_Prad_A",
+   "baza": "IND_Prad",
+   "kabina": "A",
+   "czlon": 1,
+   "rodzic": "CAB_A",
+   "pos": [
+    -35.87576,
+    1.99049,
+    -0.40538
+   ],
+   "typ": "wskaznik",
+   "opis": "Prąd trakcyjny (słupek -1000..1000 A; skala Y = I/1000 A, ujemna = hamowanie)",
+   "zrodlo": "dodany przez G4",
+   "os_lokalna": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "os_model": [
+    -0.46947,
+    0.88295,
+    0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.0,
+   "tryb": "slupek",
+   "wartosc_min": -1000.0,
+   "wartosc_max": 1000.0,
+   "jednostka": "A",
+   "skala_min": -1.0,
+   "skala_max": 1.0
+  },
+  {
+   "nazwa": "IND_Prad_B",
+   "baza": "IND_Prad",
+   "kabina": "B",
+   "czlon": 4,
+   "rodzic": "CAB_B",
+   "pos": [
+    35.87576,
+    1.99049,
+    0.40538
+   ],
+   "typ": "wskaznik",
+   "opis": "Prąd trakcyjny (słupek -1000..1000 A; skala Y = I/1000 A, ujemna = hamowanie)",
+   "zrodlo": "dodany przez G4",
+   "os_lokalna": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "os_model": [
+    0.46947,
+    0.88295,
+    -0.0
+   ],
+   "kat_min": 0.0,
+   "kat_max": 0.0,
+   "skok": 0.0,
+   "tryb": "slupek",
+   "wartosc_min": -1000.0,
+   "wartosc_max": 1000.0,
+   "jednostka": "A",
+   "skala_min": -1.0,
+   "skala_max": 1.0
+  }
+ ],
+ "materialy_specjalne": {
+  "ER75_Lakier": "LiveryBody: TEXCOORD_1 = (X_blender, Z_blender) = (x_gl, y_gl) świata przed zmianą rodziców",
+  "ER75_Front": "TEXCOORD_0 = UV C1_Livery (tekstura czoła)",
+  "W_Fotel_Tkanina": "proceduralny – odtwarzany w silniku po nazwie",
+  "W_Podloga": "proceduralny – odtwarzany w silniku po nazwie",
+  "szklo_alpha_blend": [
+   "B3_Szklo_Mat",
+   "C1_Klosz",
+   "ER75_Szyba",
+   "W_Szklo_Wew"
+  ]
+ },
+ "obiekty_z_livery_uv1": [
+  "A1_Pudlo_C1",
+  "A1_Pudlo_C2",
+  "A1_Pudlo_C3",
+  "A1_Pudlo_C4"
+ ],
+ "uwagi": [],
+ "brakujace_wezly": [],
+ "lod1": {
+  "plik": "er75_lod1.glb",
+  "trojkaty": 278099
+ }
+}
