@@ -100,7 +100,7 @@ void Dynamics::update(float dt, Systems& sys, const world::Track& tr) {
 
     // --- hamowanie ED + EP ---
     const float mLoco = massLocoKg();
-    const float mCtl = veh().loco ? mLoco : m;  // nastawnik (ED + EP) hamuje lokomotywe; wagony tylko zaworem (PG)
+    const float mCtl = m;  // nastawnik: ED lokomotywy, reszta zadania - hamulec EP calego skladu (wagony tez)
     float Fbdem = brkDemand * 1.1f * mCtl;
     float FedMax = 0.f;
     if (sys.edAvailable()) {

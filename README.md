@@ -17,8 +17,9 @@ Gra działa na własnym silniku w C++20 i OpenGL 4.6. Ma:
   LPM – menu *Otwórz / Zamknij / Wejdź do kabiny / Anuluj*.
 
 ## Windows
-Gotowa wersja: zakładka **Actions** (ostatnie uruchomienie → *Artifacts* → `MazovianRailway-Windows`) albo **Releases**.
-Rozpakuj i uruchom `MazovianRailway.exe` (wymagana karta z OpenGL 4.3+, zalecany 4.6). Dziennik: `log.txt` obok gry.
+Najprościej: **Code → Download ZIP**, rozpakuj i uruchom **`MazovianRailway.exe` z folderu głównego** (aktualizowany
+automatycznie po każdej zmianie). Inaczej: zakładka **Actions** (ostatnie uruchomienie → *Artifacts* →
+`MazovianRailway-Windows`) albo **Releases**. Uruchom `MazovianRailway.exe` (wymagana karta z OpenGL 4.3+, zalecany 4.6). Dziennik: `log.txt` obok gry.
 
 Budowanie na Windows (MSYS2, powłoka *MINGW64*):
 ```

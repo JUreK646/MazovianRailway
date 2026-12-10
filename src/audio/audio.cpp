@@ -722,11 +722,11 @@ struct Engine {
             const bool coaches = s.coachW[0] > 0.f;
             const float ch = std::clamp((s.coachCyl - 0.35f) / 3.0f, 0.f, 1.f);
             const float tb = coaches && run ? ch * smooth01(speed / 8.f) * (0.55f + 0.45f * smooth01(speed / 90.f)) : 0.f;
-            // piszczenie tarcz: zaczyna sie lagodnie od 30 km/h, narasta do pelnego ok. 6 km/h, gasnie przy samym zatrzymaniu
-            const float sqV = std::pow(smooth01((30.f - speed) / 24.f), 1.3f) * smooth01(speed / 1.2f);
-            const float ts = coaches && run && s.coachCyl > 0.5f ? sqV * std::min(1.f, (s.coachCyl - 0.5f) / 1.5f) : 0.f;
+            // piszczenie tarcz: slyszalne od 35 km/h, pelne ponizej ~22 km/h, gasnie dopiero przy samym zatrzymaniu
+            const float sqV = (0.25f + 0.75f * smooth01((35.f - speed) / 13.f)) * (speed < 35.f ? 1.f : 0.f) * smooth01(speed / 0.8f);
+            const float ts = coaches && run && s.coachCyl > 0.3f ? sqV * std::min(1.f, (s.coachCyl - 0.3f) / 1.0f) : 0.f;
             coachBrkEnv += (tb - coachBrkEnv) * 0.03f;
-            coachSqEnv += (ts - coachSqEnv) * 0.02f;
+            coachSqEnv += (ts - coachSqEnv) * (ts > coachSqEnv ? 0.05f : 0.02f);
         }
         envf(cabFanEnv, run && s.converter, 0.002f, 0.004f);
         envf(doorEnv, run && s.doorsMoving, 0.15f, 0.05f);

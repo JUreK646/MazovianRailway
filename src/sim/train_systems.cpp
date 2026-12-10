@@ -520,7 +520,9 @@ void Systems::update(float dt, const SysInputs& in) {
     // wagony: rozdzielacze kazdego wagonu (sygnal PG wedruje wzdluz skladu ~0.15 s na wagon)
     {
         const int nc = std::min(coachCount(), 8);
-        float prev = cylAuto;
+        // zrodlo: rozdzielacz (PG) albo sterowanie EP z nastawnika (bez hamulca trzymajacego - tylko pojazd trakcyjny)
+        const float epCoach = (cabActive() && mainRes > 1.f) ? std::min(in.epCylTarget, std::max(0.f, mainRes - 0.3f)) : 0.f;
+        float prev = std::max(cylAuto, epCoach);
         for (int i = 0; i < nc; ++i) {
             coachSeen[i] += (prev - coachSeen[i]) * std::min(1.f, dt / 0.15f);
             prev = coachSeen[i];
