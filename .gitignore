@@ -1,0 +1,10 @@
+build/
+shots/
+dist/
+log.txt
+*.o
+*.d
+*.blend1
+er75_klawisze.cfg
+.src_baseline*/
+.shaders_baseline*/

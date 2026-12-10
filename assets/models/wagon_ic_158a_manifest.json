@@ -1,0 +1,398 @@
+{
+ "plik": "wagon_ic_158a.glb",
+ "lod1": "wagon_ic_158a_lod1.glb",
+ "wersja": 2,
+ "zrodlo": "Wagony_PKP_IC.blend; skrypty zrodla/build_*.py + zloz_i_eksportuj.py; rysunki FPS (zrodla/reference)",
+ "wygenerowano": "2026-12-10 16:08:29",
+ "pojazd": "PKP Intercity 158A A9mnopuz - 1 klasa, 54 miejsca 2+1 (H. Cegielski - FPS)",
+ "uklad": {
+  "opis": "glTF, Y w gore, metry. X = os wagonu (koniec 1 po +X = strona hamulca recznego). Z_gl = -Y_blender (strona WC = +Z_gl). Y=0 glowka szyny.",
+  "konwersja_z_blendera": "(x, y, z)_gl = (X, Z, -Y)_blender",
+  "dlugosc_po_zderzakach": 26.4,
+  "zderzak_kon1_x": 13.2,
+  "zderzak_kon2_x": -13.2,
+  "lico_przejscia_x": 13.258,
+  "rozstaw_czopow": 19.0,
+  "baza_wozka": 2.5,
+  "srednica_kola": 0.92,
+  "szerokosc_pudla": 2.824,
+  "wysokosc": 4.05,
+  "wysokosc_podlogi": 1.255
+ },
+ "dane_techniczne": {
+  "typ": "158A",
+  "seria_UIC": "A9mnopuz",
+  "klasa": 1,
+  "miejsca": 54,
+  "masa_t": 50.0,
+  "vmax_kmh": 200,
+  "wozki": "25ANa (3 tarcze na os, hamulec szynowy Mg)",
+  "hamulec": "SW-P-R-Mg-D",
+  "sprzeg": "srubowy UIC, zderzaki z = 1.06, y = +-0.875"
+ },
+ "wozki": [
+  {
+   "nazwa": "Bogie1",
+   "pos": [
+    9.5,
+    0.0,
+    -0.0
+   ],
+   "promien_kola": 0.46,
+   "zestawy": [
+    {
+     "nazwa": "Bogie1_WS1",
+     "pos": [
+      8.25,
+      0.46,
+      -0.0
+     ]
+    },
+    {
+     "nazwa": "Bogie1_WS2",
+     "pos": [
+      10.75,
+      0.46,
+      -0.0
+     ]
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "uwaga": "obrot zestawu = droga / 0.46 m wokol lokalnej osi Z glTF"
+  },
+  {
+   "nazwa": "Bogie2",
+   "pos": [
+    -9.5,
+    0.0,
+    -0.0
+   ],
+   "promien_kola": 0.46,
+   "zestawy": [
+    {
+     "nazwa": "Bogie2_WS1",
+     "pos": [
+      -10.75,
+      0.46,
+      0.0
+     ]
+    },
+    {
+     "nazwa": "Bogie2_WS2",
+     "pos": [
+      -8.25,
+      0.46,
+      -0.0
+     ]
+    }
+   ],
+   "os_obrotu_zestawu_lokalna": [
+    0,
+    0,
+    1
+   ],
+   "uwaga": "obrot zestawu = droga / 0.46 m wokol lokalnej osi Z glTF"
+  }
+ ],
+ "drzwi": [
+  {
+   "nazwa": "DOOR_1_Ym",
+   "pos": [
+    12.196,
+    0.735,
+    1.412
+   ],
+   "koniec": 1,
+   "strona": "Ym",
+   "typ": "odskokowo-przesuwne",
+   "odskok_m": 0.05,
+   "przesuw_m": 0.85,
+   "kierunek_przesuwu_x": -1,
+   "uwaga": "poczatek = dolny srodek skrzydla na licu; najpierw odskok na zewnatrz, potem przesuw do srodka wagonu"
+  },
+  {
+   "nazwa": "DOOR_Czolo_1_Ym",
+   "pos": [
+    13.025,
+    1.34,
+    0.279
+   ],
+   "koniec": 1,
+   "typ": "czolowe przesuwne (przejscie)",
+   "przesuw_m": 0.5,
+   "kierunek_przesuwu": "-Y_blender"
+  },
+  {
+   "nazwa": "DOOR_1_Yp",
+   "pos": [
+    12.196,
+    0.735,
+    -1.412
+   ],
+   "koniec": 1,
+   "strona": "Yp",
+   "typ": "odskokowo-przesuwne",
+   "odskok_m": 0.05,
+   "przesuw_m": 0.85,
+   "kierunek_przesuwu_x": -1,
+   "uwaga": "poczatek = dolny srodek skrzydla na licu; najpierw odskok na zewnatrz, potem przesuw do srodka wagonu"
+  },
+  {
+   "nazwa": "DOOR_Czolo_1_Yp",
+   "pos": [
+    13.025,
+    1.34,
+    -0.279
+   ],
+   "koniec": 1,
+   "typ": "czolowe przesuwne (przejscie)",
+   "przesuw_m": 0.5,
+   "kierunek_przesuwu": "+Y_blender"
+  },
+  {
+   "nazwa": "DOOR_2_Ym",
+   "pos": [
+    -12.196,
+    0.735,
+    1.412
+   ],
+   "koniec": 2,
+   "strona": "Ym",
+   "typ": "odskokowo-przesuwne",
+   "odskok_m": 0.05,
+   "przesuw_m": 0.85,
+   "kierunek_przesuwu_x": 1,
+   "uwaga": "poczatek = dolny srodek skrzydla na licu; najpierw odskok na zewnatrz, potem przesuw do srodka wagonu"
+  },
+  {
+   "nazwa": "DOOR_Czolo_2_Ym",
+   "pos": [
+    -13.025,
+    1.34,
+    0.279
+   ],
+   "koniec": 2,
+   "typ": "czolowe przesuwne (przejscie)",
+   "przesuw_m": 0.5,
+   "kierunek_przesuwu": "-Y_blender"
+  },
+  {
+   "nazwa": "DOOR_2_Yp",
+   "pos": [
+    -12.196,
+    0.735,
+    -1.412
+   ],
+   "koniec": 2,
+   "strona": "Yp",
+   "typ": "odskokowo-przesuwne",
+   "odskok_m": 0.05,
+   "przesuw_m": 0.85,
+   "kierunek_przesuwu_x": 1,
+   "uwaga": "poczatek = dolny srodek skrzydla na licu; najpierw odskok na zewnatrz, potem przesuw do srodka wagonu"
+  },
+  {
+   "nazwa": "DOOR_Czolo_2_Yp",
+   "pos": [
+    -13.025,
+    1.34,
+    -0.279
+   ],
+   "koniec": 2,
+   "typ": "czolowe przesuwne (przejscie)",
+   "przesuw_m": 0.5,
+   "kierunek_przesuwu": "+Y_blender"
+  }
+ ],
+ "swiatla": [
+  {
+   "nazwa": "LGT_LED_Zewn_Ym",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "LED"
+  },
+  {
+   "nazwa": "LGT_LED_Zewn_Yp",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "LED"
+  },
+  {
+   "nazwa": "LGT_Koncowe_1_Yp",
+   "pos": [
+    13.09,
+    1.785,
+    -1.244
+   ],
+   "rodzaj": "koncowe"
+  },
+  {
+   "nazwa": "LGT_Koncowe_1_Ym",
+   "pos": [
+    13.09,
+    1.785,
+    1.244
+   ],
+   "rodzaj": "koncowe"
+  },
+  {
+   "nazwa": "LGT_Koncowe_2_Yp",
+   "pos": [
+    -13.09,
+    1.785,
+    -1.244
+   ],
+   "rodzaj": "koncowe"
+  },
+  {
+   "nazwa": "LGT_Koncowe_2_Ym",
+   "pos": [
+    -13.09,
+    1.785,
+    1.244
+   ],
+   "rodzaj": "koncowe"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_3",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_4",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_1",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_2",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_5",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_6",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_LED_Wewn_1",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "LED"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_8",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_7",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_LED_Wewn_2",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "LED"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_10",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  },
+  {
+   "nazwa": "LGT_Wnetrze_9",
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rodzaj": "wnetrze"
+  }
+ ],
+ "sprzegi": [
+  {
+   "koniec": 1,
+   "x": 13.2
+  },
+  {
+   "koniec": 2,
+   "x": -13.2
+  }
+ ],
+ "statystyki": {
+  "trojkaty": 333181,
+  "trojkaty_lod1": 161920,
+  "obiekty": 219,
+  "rozmiar_bajtow": 6795064,
+  "lod1_bajtow": 4518876,
+  "czesci": {
+   "IC_NADWOZIE": 32336,
+   "IC_WOZKI": 89584,
+   "IC_PODWOZIE_CZOLA": 40000,
+   "IC_WNETRZE": 171261
+  }
+ }
+}

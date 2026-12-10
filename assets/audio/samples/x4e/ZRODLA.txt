@@ -1,0 +1,34 @@
+Dzwieki Vectrona (zestaw x4e/) - wyciete z nagran YouTube na licencji Creative Commons Attribution (CC BY, ponowne uzycie dozwolone z podaniem autora).
+Pobrano 2026-12-05 (yt-dlp + ffmpeg), mono 48 kHz, filtr gornoprzepustowy, normalizacja glosnosci, petle z przenikaniem.
+
+horn_hi_attack (45.26-45.50 s) / horn_hi_loop (45.50-46.80 s, petla z przenikaniem) / horn_hi_release (46.65-47.45 s) - Rp1:
+  "Siemens Vectron 6193-325 Katerina Cargounit z nowym pociagiem EIC 6105 i 1604 Lech. +RP1", Olo Kolejarz,
+  https://www.youtube.com/watch?v=OeUvzIUr_sI, CC BY
+  (wczesniejsza wersja syreny: "Vectron 193 807 CargoUnit odjezdza na Wroclaw. +RP1", Olo Kolejarz, https://www.youtube.com/watch?v=vHx-LOgSty4, CC BY)
+ws_close (170.9-172.9 s), converter_start (178.4-186.4 s), converter_loop (192-202 s), blower_loop (258-268 s, wentylatory):
+  "Aufrustvorgang K Trains Vectron BR 193 ZUB Schweiz (ETCS L1 LS / EuroZUB)", Forty CS, https://www.youtube.com/watch?v=e0-OmZh-zQg, CC BY
+
+Pomiar (bez wycinania probek): nosna falownika ok. 480 Hz z nagran powyzej oraz:
+  "Siemens Vectron 193-679 ... odjezdza do Psar na CMK.", Olo Kolejarz, https://www.youtube.com/watch?v=1fHAgWVI66U, CC BY
+  "Luzak EU46-508 w strone Czerwienska + mocne RP1", maciek23MK Lubuskie koleje, https://www.youtube.com/watch?v=ghFYDc07cYk, CC BY
+  "Fuhrerstandsmitfahrt / Cab ride Mit der Vectron durch den Knoten Hannover", Alex Fuhrerstandsmitfahrten, https://www.youtube.com/watch?v=GhxyDGE6w2M, CC BY
+
+Przyciski i przelaczniki kabiny (wspolne dla ER75 i Vectrona, katalog samples/):
+  btn_push (166.47 s), btn_push2 (172.32 s), key_turn (83.28 s), battery_switch (123.50 s), toggle_switch (114.66 s),
+  rotary_switch (525.68 s), btn_ack (530.62 s) - z nagrania "Aufrustvorgang K Trains Vectron BR 193 ...", Forty CS,
+  https://www.youtube.com/watch?v=e0-OmZh-zQg, CC BY
+
+Syrena - ton niski (~384 Hz): horn_lo_attack (52.97-53.15 s), horn_lo_loop (53.15-53.95 s, petla z przenikaniem),
+  horn_lo_release (z 53.50-54.00 s, wybrzmienie ze spadkiem wysokosci o 4 %):
+  "Siemens Vectron EU46-506 PKP Cargo z Toru Doswiadczalnego na stacje Zmigrod. +RP1", Olo Kolejarz,
+  https://www.youtube.com/watch?v=_SQA_HJxE6w, CC BY
+Ton wysoki (~780 Hz) = horn_hi_* (Vectron 6193-325, opis wyzej).
+
+=== Wagony PKP IC (2026-12-10) - wszystkie nagrania CC BY (YouTube, ponowne uzycie dozwolone z podaniem autora) ===
+coach_roll_90 (25-35 s):  "PKP InterCity | IC Porta Moravica w obu kierunkach | Dulowa.", Kolejowy_Freak, https://www.youtube.com/watch?v=K82MAZaFFzY
+coach_roll_115 (11-16.5 s): "Pociagi InterCity | Wydluzony IC Lwow Express | IC Boznanska | IC Wyspianski | Wola Filipowska.", Kolejowy_Freak, https://www.youtube.com/watch?v=fkhkQnZArEE
+coach_roll_150 (10.8-15.4 s): "EP09-018 20 Lat PKP Intercity z IC 5602 Heweliusz do Wroclawia mija na biegu stacje Zmigrod.", Olo Kolejarz, https://www.youtube.com/watch?v=CgIssEqPGc8
+  (predkosci 90/115/150 km/h przypisane szacunkowo wg linii i barwy dzwieku; gra dopasowuje tempo do predkosci)
+coach_brake_loop (80-92.5 s), coach_squeal_loop (104.5-113 s): "EP07-1030 z TLK 18170/56170 Uznam/Sudety wjazd na stacje Wroclaw Mikolajow i Wroclaw Glowny.", Olo Kolejarz, https://www.youtube.com/watch?v=0Z8KkNdOmIA
+x4e/door_warning (121.8-126.6 s, sygnal zamykania), x4e/door_locked (126.55-127.65 s): "Prezentacja wagonu 1 klasy typu 156A w pociagu EIC 3100 Kosciuszko.", Protoreeekk, https://www.youtube.com/watch?v=NrFJknUT9ts
+x4e/door_chime (80.15-82.35 s, otwieranie drzwi): "Wagon 2 klasy typu 136A IC3-FPS.", Protoreeekk, https://www.youtube.com/watch?v=O2TljQwBPqU
