@@ -20,7 +20,7 @@ jobs:
       run:
         shell: msys2 {0}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
@@ -51,8 +51,8 @@ jobs:
   linux:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Zaleznosci
-        run: sudo apt-get update && sudo apt-get install -y g++ make libx11-dev libegl-dev libgl-dev
+        run: sudo apt-get update && sudo apt-get install -y g++ make libx11-dev libegl-dev libgl-dev libopengl-dev
       - name: Kompilacja
         run: make -j4
